@@ -376,6 +376,10 @@ h3{font-size:18px}
 .rail a[href="#tracka"].on{background:var(--ask);border-color:var(--ask)} .rail a[href="#trackb"].on{background:var(--pause);border-color:var(--pause)}
 .rail a b{padding:3px 6px;border-radius:4px}
 .dot.d-tracka{background:var(--ask)} .dot.d-trackb{background:var(--pause)} .dot.d-how{background:var(--go)}
+.dot.d-booked,.dot.d-push{background:var(--ask)}
+.dot.d-clean,.dot.d-hungup{background:var(--pause)}
+.resp button.r-d-booked,.resp button.r-d-push{border-left-color:var(--ask)}
+.resp button.r-d-clean{border-left-color:var(--pause)}
 .dot.d-intro{background:var(--go)}
 .resp button.r-d-intro{border-left-color:var(--go)}
 .branch.c-vet{border-left-color:var(--go);background:var(--go-soft)}
@@ -420,7 +424,7 @@ p.agent{color:var(--muted)}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.3</div>
+  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.4</div>
   <h1>Veteran Aged-Lead Intro Script.</h1>
   <p class="lede">For aged veteran leads (a year or older). Most of these veterans already have coverage, so the main play is a policy review, not a cold pitch. Fill in your name, agency, license number and carrier count before you dial.</p>
   <div class="legend-read"><span><i></i>Black serif in a card: say it word for word.</span><span><i class="g"></i>Gray text: for you. Don't read it to the client.</span></div>
@@ -633,15 +637,24 @@ p.agent{color:var(--muted)}
 <section id="tracks">
   <div class="step">A · B · The two paths</div>
   <h2>Which path are they on?</h2>
-  <div class="fork">
-    <p class="say">"And <strong>did you already receive that policy packet in the mail for your coverage, <em>[First Name]</em>?</strong>"</p>
-    <p class="agent">The last line of the opener. It assumes they got covered, and most aged leads did.</p>
-    <div class="fork-arms">
-      <a href="#tracka" class="arm arm-a"><b>Yes, I got it / I have coverage</b><span>→ Track A · the policy review · most calls</span></a>
-      <a href="#trackb" class="arm arm-b"><b>It never got taken care of</b><span>→ Track B · no coverage · rare</span></a>
+  <p class="agent">Tap what they say and it gives you the next line. Track A is most calls.</p>
+  <div class="tree" data-tree="paths">
+    <div class="tree-top">
+      <span class="tt">The two paths</span>
+      <span style="display:flex;gap:6px"><button type="button" class="ctl t-back">← Back</button><button type="button" class="ctl t-reset">Start over</button></span>
     </div>
+    <div class="crumbs" aria-label="Path so far"></div>
+    <div class="node" aria-live="polite"></div>
+  </div>
+  <div class="keys">
+    <span class="key"><span class="dot d-q"></span>Keeps going</span>
+    <span class="key"><span class="dot d-how"></span>Explain how it works</span>
+    <span class="key"><span class="dot d-booked"></span>Callback booked</span>
+    <span class="key"><span class="dot d-push"></span>Pushback</span>
+    <span class="key"><span class="dot d-clean"></span>Close the file</span>
   </div>
 
+  <details><summary>Both paths, written out</summary><div class="det">
   <div class="paths2">
     <div class="branch box col-work" id="tracka">
       <div class="step">Track A · Policy review (most calls)</div>
@@ -743,6 +756,8 @@ p.agent{color:var(--muted)}
       <div class="cue"><span class="tag t-go">Go</span><p>Then go to <a href="#how">Explain How It Works (Both Tracks)</a>.</p></div>
     </div>
   </div>
+
+  </div></details>
 
   <a href="#how" class="merge"><b>Both paths →</b><span>02 · Explain How It Works (Both Tracks)</span></a>
 </section>
@@ -1142,18 +1157,20 @@ p.agent{color:var(--muted)}
 </section>
 
 </main>
-<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.3 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
+<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.4 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
 
 <script>
 (function(){
   /* ---------- the opener · doc lines, plus the pushback branches ---------- */
   var E = {
-    tracka:{label:"Track A · check it in your quoter (switch to Track B the moment they say they have nothing)", href:"#tracka", cls:"end"},
-    trackb:{label:"They have nothing · Track B, no coverage", href:"#trackb", cls:"end"},
+    tracka:{label:"Track A · check it in your quoter (switch to Track B the moment they say they have nothing)", href:"#tracks", bt:"paths", bn:"a2", cls:"end"},
+    trackb:{label:"They have nothing · Track B, no coverage", href:"#tracks", bt:"paths", bn:"b1", cls:"end"},
+    push:{label:"Pushback · find what they said", href:"#rebuttals", cls:"end"},
+    clean:{label:"Clean review · close the file and mark them do-not-call", cls:"end end-close"},
     how:{label:"Build on top of it · Explain How It Works (Both Tracks)", href:"#how", cls:"end"},
     close:{label:"Close the file · third no only", cls:"end end-close"},
     hungup:{label:"Hung up · redial later today with the voicemail; a hang-up is not a no", cls:"end end-close"},
-    booked:{label:"Callback booked · send the confirmation text before your next dial", href:"#book", cls:"end"},
+    booked:{label:"Callback booked · copy the confirmation text and send it before your next dial", href:"#book", cls:"end"},
     dnc:{label:"Take them off the list today", cls:"end end-dnc"}
   };
   /* objections are grouped so the list stays short; every answer is still one or two taps away */
@@ -1339,7 +1356,7 @@ p.agent{color:var(--muted)}
         h+='</div>';
       } else if(n.end){
         var e=E[n.end];
-        h+='<div class="'+e.cls+'">'+(e.href?'<a href="'+e.href+'"'+(e.bn?' data-bn="'+e.bn+'"':'')+'>'+e.label+' →</a>':e.label)+'</div>';
+        h+='<div class="'+e.cls+'">'+(e.href?'<a href="'+e.href+'"'+(e.bn?' data-bn="'+e.bn+'"':'')+(e.bt?' data-bt="'+e.bt+'"':'')+'>'+e.label+' →</a>':e.label)+'</div>';
       }
       nodeEl.innerHTML=h;
       crumbs.innerHTML=path.map(function(p,i){return '<span'+(i===path.length-1?' class="cur"':'')+'>'+N[p].t+'</span>';}).join('<i>›</i>');
@@ -1355,6 +1372,411 @@ p.agent{color:var(--muted)}
     render();
   }
   tree(document.querySelector('[data-tree="open"]'), N, E, "start");
+
+  /* the two paths, as a second tree; wording is the same as "Both paths, written out" */
+  var NP = {
+   "pstart": {
+    "t": "Which path?",
+    "say": "And did you already receive that policy packet in the mail for your coverage, [First Name]?",
+    "cue": "The last line of the opener. It assumes they got covered, and most aged leads did. Tap what they said.",
+    "r": [
+     [
+      "Yes, I got it / I have coverage",
+      "a1"
+     ],
+     [
+      "It never got taken care of / I have nothing",
+      "b1"
+     ]
+    ]
+   },
+   "a1": {
+    "t": "Track A · the policy check",
+    "say": "Okay, great. I'm glad that you got that, [First Name]. And which coverage option did you end up going with for your policy? {P} Okay, that's a good one to go with there. And how much are they currently charging you?",
+    "cue": "Word for word from the video. Coverage option means the amount ($10,000, $20,000, whatever they picked); you're not asking who it's with yet. Write both numbers down. Whatever amount they say, it's \"a good one to go with.\"",
+    "r": [
+     [
+      "You have the amount and the price",
+      "a2"
+     ],
+     [
+      "Why do you need to know that?",
+      "awhy"
+     ],
+     [
+      "None of your business",
+      "anb"
+     ],
+     [
+      "They want the whole reason for the review",
+      "ahook"
+     ],
+     [
+      "Not right now / I'm in the middle of something",
+      "abook"
+     ],
+     [
+      "They don't have a policy at all",
+      "b1"
+     ]
+    ]
+   },
+   "awhy": {
+    "t": "Why do you need to know that?",
+    "say": "Fair question. My job is just to make sure everything was set up correctly and you're not paying more than you should for what you've got. If it all checks out, I'll tell you that, and I'll be the last person you have to speak with about this. So how much are they currently charging you?",
+    "cue": "One reason, then the same question again. Never say or hint that their agent did something wrong.",
+    "r": [
+     [
+      "Gives the price",
+      "a2"
+     ],
+     [
+      "Wants the whole reason",
+      "ahook"
+     ],
+     [
+      "None of your business",
+      "anb"
+     ]
+    ]
+   },
+   "anb": {
+    "t": "None of your business",
+    "say": "Understood, and I'm not asking who it's with. The only thing I check is whether the health questions were read to you one at a time, because that's what's getting veteran policies cancelled. If they were, you're good and I'm gone. Fair enough?",
+    "cue": "Don't argue and don't repeat the question they just refused. Give them the one thing you check, then \"Fair enough?\"",
+    "r": [
+     [
+      "Okay / fine",
+      "ahealth"
+     ],
+     [
+      "Still no",
+      "apush"
+     ]
+    ]
+   },
+   "ahook": {
+    "t": "The whole reason · Nick's hook",
+    "say": "Okay, great. So the reason I'm reaching out is, the biggest issue we've been seeing, and I'm not sure if you've been aware, but policies have been getting rescinded, right? Basically what that means is the insurance company cancels the policy like it never existed. They send back what you paid, and the family gets nothing when they need it, right? So my job is just to go back and make sure everything was set up correctly, because at the end of the day, if the claim gets denied, it ain't worth a dang thing. Right? If it was, perfect, makes my job super easy. I'll close out your file on my end and you won't get another call from us. It does take about five to ten minutes. Do you have that time right now?",
+    "cue": "Nick's live wording, 10/31, plus his claim-denied line. This is the long version of why you review a policy; use it when they want to know what this is really about. If everything checks out, actually close the file and mark them do-not-call.",
+    "r": [
+     [
+      "Yes, I have time",
+      "a1b"
+     ],
+     [
+      "Not right now",
+      "abook"
+     ]
+    ]
+   },
+   "a1b": {
+    "t": "Yes, I have time",
+    "say": "Perfect. So which coverage option did you end up going with for your policy? {P} And how much are they currently charging you?",
+    "cue": "Back to the two questions. Write both numbers down.",
+    "r": [
+     [
+      "You have the amount and the price",
+      "a2"
+     ],
+     [
+      "None of your business",
+      "anb"
+     ]
+    ]
+   },
+   "abook": {
+    "t": "Not right now",
+    "say": "Okay, got it. Is there a better time later today, or tomorrow? {P} [Day] at [time]? {P} Alright, great. Can you do me a favor real quick? I'm going to send you a confirmation text. My name's [Agent]. Just reply with the letter C for confirm, okay? All my credentials will be on there. Alright, sir, have a good one.",
+    "cue": "Let them name the time. If they say \"whenever,\" you pick two: \"Later today around [time], or tomorrow morning at [time]?\" A day with no time is not an appointment. Same day or tomorrow, at a specific time, and the text goes out before you dial the next lead.",
+    "end": "booked"
+   },
+   "a2": {
+    "t": "Run it in your quoter",
+    "pick": true,
+    "say": "",
+    "cue": "You have what they're covered for and what they're paying. Pull up your quoter with the age and state on the file and see which of these two it is. You're making sure the agent did their job right and didn't just stick them with some super expensive policy because it was the easiest thing to write.",
+    "r": [
+     [
+      "They're paying too much for what they have",
+      "aover"
+     ],
+     [
+      "It checks out",
+      "aok"
+     ],
+     [
+      "You don't have both numbers yet",
+      "arev"
+     ]
+    ]
+   },
+   "aover": {
+    "t": "They're paying too much",
+    "say": "Okay, [First Name], here's what I'm going to do. I'm going to do my job and run you through the carriers you qualify for, and make sure you get the lowest rate that you deserve.",
+    "cue": "His words, turned toward the client; he doesn't show this part of the call. Don't say a number yet, and never say their agent overcharged them or did anything wrong. The old policy stays in force until the new one is approved.",
+    "r": [
+     [
+      "Okay",
+      "awhyin"
+     ],
+     [
+      "No, I'm fine with what I have",
+      "afine"
+     ]
+    ]
+   },
+   "aok": {
+    "t": "It checks out",
+    "say": "Okay, that all checks out there, [First Name]. And I'm just kind of confused on why didn't you go with the [$30,000] option? Did they tell you about the [$30,000] option? {P} Yeah, so for an extra [$10,000] of coverage, that would just add the low amount of [$100] to what you're paying right now based on your young age. And I'm sure, God forbid something happens, having the full amount of [$30,000] would help out a lot more than just the [$20,000], right?",
+    "cue": "His example was $20,000 of coverage at $200 a month. Never read his numbers: use the next amount up and the difference your quoter shows for their age and state. It's a quote, not an approval; the health questions still decide the final price. Then stop and let them answer.",
+    "r": [
+     [
+      "Yes / it would",
+      "awhyin"
+     ],
+     [
+      "No, I'm fine with what I have",
+      "afine"
+     ]
+    ]
+   },
+   "awhyin": {
+    "t": "The door is open",
+    "say": "Most vets I talk to were looking into this for one of two reasons: making sure the funeral doesn't land on the family, or leaving a little something behind. Which one was closer for you?",
+    "cue": "Either way the door is open. Now you find out why they sent this in in the first place and what they're actually looking to cover.",
+    "r": [
+     [
+      "They tell you, and you have enough to present",
+      "ahow"
+     ],
+     [
+      "You need more before you present",
+      "arev"
+     ]
+    ]
+   },
+   "ahow": {
+    "t": "Ready to present",
+    "say": "",
+    "cue": "If you replace a policy, complete your state's replacement paperwork, and only replace it if the new policy is truly better for them.",
+    "end": "how"
+   },
+   "arev": {
+    "t": "The rest of the review",
+    "say": "I'm going to ask a few more things about the policy, not your personal business: who it's with, and whether the health questions were read to you. That's it. {BR}{BR}First, what branch did you serve in? {BR}Do you have the policy paperwork handy? Grab it if you can, it makes this quick. {BR}What's the name of the insurance company it's with? {BR}Do you know if it's permanent, or does it run out at a certain age? {BR}Has the price ever gone up on you? {BR}Did they tell you about a waiting period, where it only pays in full after the first two or three years? {BR}Did you apply over the phone, or did someone come out to see you? {BR}Who's your beneficiary, and is that still who you'd want? {BR}Does your family know the policy exists and where to find it?",
+    "cue": "Say what you're going to ask and why before you ask it; that one sentence keeps \"none of your business\" out of the review. Ask these one at a time and write down the answers. You already have the amount and the price; if you don't, ask those first. Then tap what you heard.",
+    "r": [
+     [
+      "They pay a lot for a little coverage",
+      "l0"
+     ],
+     [
+      "There's a waiting period",
+      "l1"
+     ],
+     [
+      "It goes up / it's VGLI",
+      "l2"
+     ],
+     [
+      "It ends at 80 / it's through work",
+      "l3"
+     ],
+     [
+      "My ex is the beneficiary",
+      "l4"
+     ],
+     [
+      "They didn't really go over the health questions",
+      "ahealth"
+     ],
+     [
+      "Everything's clean",
+      "aclean"
+     ],
+     [
+      "They don't have a policy at all",
+      "b1"
+     ]
+    ]
+   },
+   "l0": {
+    "t": "A lot for a little coverage",
+    "say": "Here's what I found: [one or two specific things]. I can see if there's an option that fixes that. If there isn't, you keep what you have and you'll know it's solid. Want me to check?",
+    "cue": "Compare what they pay per $1,000 of coverage with what you can get them today. Paying a lot for a little coverage is your opening to show a better option. Name that one thing when you say the line.",
+    "r": [
+     [
+      "Yes, check",
+      "ahow"
+     ],
+     [
+      "No, I'm fine",
+      "afine"
+     ]
+    ]
+   },
+   "l1": {
+    "t": "There's a waiting period",
+    "say": "Here's what I found: [one or two specific things]. I can see if there's an option that fixes that. If there isn't, you keep what you have and you'll know it's solid. Want me to check?",
+    "cue": "They may be on a guaranteed or graded policy. If their health now qualifies, a policy that pays in full from day one may be available. Name that one thing when you say the line.",
+    "r": [
+     [
+      "Yes, check",
+      "ahow"
+     ],
+     [
+      "No, I'm fine",
+      "afine"
+     ]
+    ]
+   },
+   "l2": {
+    "t": "It goes up / it's VGLI",
+    "say": "Here's what I found: [one or two specific things]. I can see if there's an option that fixes that. If there isn't, you keep what you have and you'll know it's solid. Want me to check?",
+    "cue": "VGLI and many term policies get more expensive with age. Permanent coverage with a locked price may fit better. Name that one thing when you say the line.",
+    "r": [
+     [
+      "Yes, check",
+      "ahow"
+     ],
+     [
+      "No, I'm fine",
+      "afine"
+     ]
+    ]
+   },
+   "l3": {
+    "t": "It ends at 80 / through work",
+    "say": "Here's what I found: [one or two specific things]. I can see if there's an option that fixes that. If there isn't, you keep what you have and you'll know it's solid. Want me to check?",
+    "cue": "Term coverage can run out, and work coverage usually ends with the job. Name that one thing when you say the line.",
+    "r": [
+     [
+      "Yes, check",
+      "ahow"
+     ],
+     [
+      "No, I'm fine",
+      "afine"
+     ]
+    ]
+   },
+   "l4": {
+    "t": "My ex is the beneficiary",
+    "say": "Here's what I found: [one or two specific things]. I can see if there's an option that fixes that. If there isn't, you keep what you have and you'll know it's solid. Want me to check?",
+    "cue": "An easy, real fix, even if you sell nothing. Name that one thing when you say the line.",
+    "r": [
+     [
+      "Yes, check",
+      "ahow"
+     ],
+     [
+      "No, I'm fine",
+      "afine"
+     ]
+    ]
+   },
+   "ahealth": {
+    "t": "The health questions",
+    "say": "One thing I check on every review. When you applied, did the agent read you each health question, or kind of fly through it? {P} Here's why I ask. Your VA health history is protected, so most carriers can't see it when you apply. If an agent just marks no on every health question, the policy can still get approved. The problem comes later. The carrier can pull those VA records, and if they don't match the application, they can cancel the policy like it never existed, and your family gets nothing. We've seen it happen to veterans more than once. It takes two minutes to make sure yours was done right.",
+    "cue": "Rules for this talk track: Never say or suggest their agent lied. Never put a number on how often this happens. If their answers were wrong, the honest fix is a correctly answered new application. Never let them cancel the old policy until the new one is approved.",
+    "r": [
+     [
+      "They flew through it / not sure",
+      "aclose"
+     ],
+     [
+      "They read every one",
+      "aclean"
+     ]
+    ]
+   },
+   "aclose": {
+    "t": "Close the review",
+    "say": "Here's what I found: [one or two specific things]. I can see if there's an option that fixes that. If there isn't, you keep what you have and you'll know it's solid. Want me to check?",
+    "cue": "Name the one or two things you actually found.",
+    "r": [
+     [
+      "Yes, check",
+      "ahow"
+     ],
+     [
+      "No, I'm fine",
+      "afine"
+     ]
+    ]
+   },
+   "afine": {
+    "t": "No, I'm fine",
+    "say": "Fair enough. One thing before I close it out. [The specific thing], that's the one that costs your family, not you. Two minutes to see if it's fixable, and if the number isn't better, you keep exactly what you have. Fair?",
+    "cue": "Name the one thing you found; don't repeat the whole review.",
+    "r": [
+     [
+      "Okay",
+      "ahow"
+     ],
+     [
+      "Second no",
+      "apush"
+     ]
+    ]
+   },
+   "apush": {
+    "t": "Second no",
+    "say": "",
+    "cue": "Use the second ask that fits what they just said.",
+    "end": "push"
+   },
+   "aclean": {
+    "t": "Everything's clean",
+    "say": "Then you're solid, and that's all I needed. I'll close your file on my end. Have a good one, sir.",
+    "cue": "If the review was clean, say so and mean it. That's not a loss; it's the promise you made.",
+    "end": "clean"
+   },
+   "b1": {
+    "t": "Track B · no coverage",
+    "say": "Got it. I'm not sure why the heck this was never handled. Could be for quite a few reasons, but I was raised better than to make excuses. Bottom line: I'm one of the managers, and it's my job to make sure we get this handled today and make sure you have the proper coverage your family needs. {P} Before I go any further, what branch did you serve in?",
+    "cue": "The manager line comes first. Let them talk. Ask one follow-up: where they were stationed, how long they served. You already thanked them in the opener; don't do it twice.",
+    "r": [
+     [
+      "They answer",
+      "b2"
+     ],
+     [
+      "Actually, I do have a policy",
+      "a1"
+     ]
+    ]
+   },
+   "b2": {
+    "t": "Re-find the why",
+    "say": "Most vets I talk to were looking into this for one of two reasons: making sure the funeral doesn't land on the family, or leaving a little something behind. Which one was closer for you?",
+    "cue": "Whichever they pick is what you present to.",
+    "r": [
+     [
+      "The funeral / leaving something behind",
+      "bhow"
+     ],
+     [
+      "Neither / I don't need it",
+      "bpush"
+     ]
+    ]
+   },
+   "bhow": {
+    "t": "Got the why",
+    "say": "",
+    "cue": "You know what they want covered.",
+    "end": "how"
+   },
+   "bpush": {
+    "t": "I don't need it",
+    "say": "",
+    "cue": "Find \"I don't need it\" in Pushback.",
+    "end": "push"
+   }
+  };
+  tree(document.querySelector('[data-tree="paths"]'), NP, E, "pstart");
 
   /* ---------- rail highlight ---------- */
   var links=[].slice.call(document.querySelectorAll("#railwrap a"));
@@ -1385,8 +1807,10 @@ p.agent{color:var(--muted)}
     var a=ev.target.closest && ev.target.closest('a[href^="#"]'); if(!a) return;
     var id=a.getAttribute("href").slice(1); var t=id && document.getElementById(id); if(!t) return;
     ev.preventDefault();
-    var bn=a.getAttribute("data-bn"), bt=document.querySelector('[data-tree="book"]');
+    var JUMP={tracka:"a1", trackb:"b1"};
+    var bn=a.getAttribute("data-bn")||JUMP[id], bt=document.querySelector('[data-tree="'+(a.getAttribute("data-bt")||"paths")+'"]');
     if(bn && bt && bt._jump){ bt._jump(bn); t=bt; }
+    for(var d=t.closest("details"); d; d=d.parentElement && d.parentElement.closest("details")){ d.open=true; }
     var rail=document.querySelector(".rail"), off=(rail?rail.offsetHeight:0)+16;
     var y=t.getBoundingClientRect().top+window.pageYOffset-off;
     try{ window.scrollTo({top:y,behavior:"smooth"}); }catch(x){ window.scrollTo(0,y); }
