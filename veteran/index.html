@@ -420,7 +420,7 @@ p.agent{color:var(--muted)}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.1</div>
+  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.2</div>
   <h1>Veteran Aged-Lead Intro Script.</h1>
   <p class="lede">For aged veteran leads (a year or older). Most of these veterans already have coverage, so the main play is a policy review, not a cold pitch. Fill in your name, agency, license number and carrier count before you dial.</p>
   <div class="legend-read"><span><i></i>Black serif in a card: say it word for word.</span><span><i class="g"></i>Gray text: for you. Don't read it to the client.</span></div>
@@ -555,6 +555,20 @@ p.agent{color:var(--muted)}
       <div class="cue"><span class="tag t-imp">Important</span><p>The family line in brackets is Nick's, and it's true for him. Say your own, and only if it's true: a parent, a grandparent, a brother or sister, a spouse, or your own service. No connection? Skip that one sentence. A vet will ask which ship or which unit, and a made-up answer ends the call.</p></div>
     </div>
     <div class="pair">
+      <div class="branch box c-purple">
+        <div class="step">If they say no · not a veteran, or not an honorable discharge:</div>
+        <p class="say">"Okay, no problem at all, <em>[First Name]</em>, <strong>that doesn't change a thing on my end.</strong> I'm just here to make sure you're taken care of, and I can guarantee you that I will be the last person that you have to speak with about this here today."</p>
+        <p class="say">"And <strong>did you already receive that policy packet in the mail for your coverage?</strong>"</p>
+        <div class="cue"><span class="tag t-imp">Important</span><p>Not in the video. Don't ask why, and never ask about the discharge. This coverage is private, so it doesn't depend on being a veteran or on what kind of discharge he got. Skip the thank-you for service and the family line. If he says the discharge was dishonorable, leave the VA answers out later; VA benefits like the burial allowance aren't paid after a dishonorable discharge.</p></div>
+      </div>
+      <div class="branch box c-purple">
+        <div class="step">If they say "it was my husband" / "I'm the spouse":</div>
+        <p class="say">"Okay, thank you for letting me know. I'm just here to work for our veterans and their families, and I can guarantee you that I will be the last person that you have to speak with about this here today."</p>
+        <p class="say">"And <strong>did you already receive that policy packet in the mail for your coverage?</strong>"</p>
+        <div class="cue"><span class="tag t-note">Note</span><p>Not in the video. Skip the thank-you for service and the family line; keep the rest. If the veteran has passed, slow down and say you're sorry before anything else.</p></div>
+      </div>
+    </div>
+    <div class="pair">
       <div class="branch box c-blue">
         <div class="step">If they say yes, they got it / they have coverage:</div>
         <p class="say">"Okay, great. I'm glad that you got that, <em>[First Name]</em>. And <strong>which coverage option did you end up going with for your policy?</strong>"</p>
@@ -582,15 +596,20 @@ p.agent{color:var(--muted)}
     </div>
     <div class="pair">
       <div class="branch box c-purple">
-        <div class="step">If they say "I'm all set":</div>
-        <p class="say">"I'm sure you are, and <strong>that's all this review is.</strong> If it was set up right, I close it out and <strong>I'm the last person you have to speak with about this. Five minutes. Fair enough?</strong>"</p>
-        <div class="cue"><span class="tag t-note">Note</span><p>Agree fast, one reason, "Fair enough?", no gap. A second "I'm all set" is the second no.</p></div>
+        <div class="step">If they say "Not interested" / "I'm all set" / "I'm good":</div>
+        <p class="say">"No problem, <em>[First Name]</em>. <strong>I'm not here to sell you anything.</strong> I'm just making sure your policy was set up correctly, and if it was, I close it out and <strong>I'm the last person you have to speak with about this. Did you already receive that policy packet in the mail for your coverage?</strong>"</p>
+        <div class="cue"><span class="tag t-note">Note</span><p>One answer for all three. Agree fast, one reason, straight to the packet question, no gap. A second one is the second no.</p></div>
       </div>
       <div class="branch box c-purple">
         <div class="step">If they say "None of your business" / "I'll talk to my agent":</div>
         <p class="say">"Understood, and <strong>I'm not asking who it's with.</strong> The only thing I check is <strong>whether the health questions were read to you one at a time</strong>, because that's what's getting veteran policies cancelled. If they were, you're good and I'm gone. <strong>Fair enough?</strong>"</p>
         <div class="cue"><span class="tag t-note">Note</span><p>Don't argue and don't repeat the question they just refused. "Stop calling me" is the list, today. A hang-up gets one redial later today with the voicemail; it's a reflex, not a decision.</p></div>
       </div>
+    </div>
+    <div class="branch box c-blue">
+      <div class="step">If they say "My agent takes care of me" / "I already have an agent":</div>
+      <p class="say">"No problem at all, <em>[First Name]</em>, I'm glad you've got somebody. Firstly, <strong>I do want to say thank you for your service</strong>, I deeply appreciate your sacrifice. I'm just here to work for our veterans, and all I do is <strong>make sure your policy was set up correctly.</strong> If it was, I close it out. <strong>Did you already receive that policy packet in the mail for your coverage?</strong>"</p>
+      <div class="cue"><span class="tag t-note">Note</span><p>Nick's rule for this one: "no problem," lower the guard with the thank-you, and go to the policy packet. The whole goal is to check the policy and make sure they're set up correctly. If they were, close it out. If not, you fix it, because a lot of the time veterans are lied to. Never say that about their agent out loud. Already thanked him? Skip that sentence.</p></div>
     </div>
     <div class="branch box c-purple">
       <div class="step">If they come in hot · "Who the hell is this?" / "Stop calling me!":</div>
@@ -926,12 +945,12 @@ p.agent{color:var(--muted)}
   <div class="step">R · Responses to common pushback</div>
   <h2>Responses to Common Pushback.</h2>
   <p class="agent">Every response ends in a question where yes means go, almost always <em>"Five minutes, you can cut me off any time. Fair enough?"</em> Never a question whose yes is an exit ("you've got something in place, right?"), and never "who's it with?" before they've agreed to the review. Two more rules run the section: <strong>a file closes on the third no, not the first</strong>, and never offer to take someone off the list; if they ask, do it. If they can't talk, book a specific time today or tomorrow and confirm it by text.</p>
-  <input class="filter" id="rfilter" type="search" placeholder="Type what they said… (all set, none of your business, stop calling, never called me, VA, through the VA, interested, calls, coverage, why do you need to know, VGLI, agent, remember, number, scam, mail, busy, $10,000, burial, wife, saved, afford, old, qualify, need)" aria-label="Filter pushback">
+  <input class="filter" id="rfilter" type="search" placeholder="Type what they said… (not interested, all set, none of your business, stop calling, never called me, VA, through the VA, interested, calls, coverage, why do you need to know, VGLI, agent, remember, number, scam, mail, busy, $10,000, burial, wife, saved, afford, old, qualify, need)" aria-label="Filter pushback">
   <div class="rgrid" id="rgrid">
 
-  <details><summary>"I'm all set." (then they hang up)</summary><div class="det">
-    <p class="say">"I'm sure you are, and <strong>that's all this review is.</strong> If it was set up right, I close it out and <strong>I'm the last person you have to speak with about this. Five minutes. Fair enough?</strong>"</p>
-    <div class="cue"><span class="tag t-imp">Important</span><p>This was the number one hang-up on aged veteran leads when the opener asked "You've probably got something in place, right?" ten seconds in. The opener doesn't ask that anymore; it asks about the calls they've been getting, thanks them, and then asks about the policy packet. If you still hear it at the pickup: agree fast, one reason, "Fair enough?", no gap. Don't ask who it's with until the review; a stranger asking for the carrier gets "none of your business." Second "I'm all set" goes to Second no. A hang-up gets one redial later today, with the voicemail.</p></div>
+  <details><summary>"Not interested." / "I'm all set." / "I'm good."</summary><div class="det">
+    <p class="say">"No problem, <em>[First Name]</em>. <strong>I'm not here to sell you anything.</strong> I'm just making sure your policy was set up correctly, and if it was, I close it out and <strong>I'm the last person you have to speak with about this. Did you already receive that policy packet in the mail for your coverage?</strong>"</p>
+    <div class="cue"><span class="tag t-imp">Important</span><p>One answer for all three; they're the same brush-off. Most of the time they think this is a sales call or a VA call. Agree fast, one reason, straight to the packet question, no gap. Don't ask who it's with until the review; a stranger asking for the carrier gets "none of your business." If they tell you why (didn't qualify, too expensive, don't need it), use that answer. A second "not interested" or "I'm all set" goes to Second no. A hang-up gets one redial later today, with the voicemail.</p></div>
   </div></details>
 
   <details><summary>"None of your business." / "I'll talk to my agent directly." / "It's not your problem."</summary><div class="det">
@@ -944,9 +963,9 @@ p.agent{color:var(--muted)}
     <div class="cue"><span class="tag t-note">Note</span><p>One reason, then the same question again. Never say or hint that their agent did something wrong. If they want the whole story, Nick's hook is in <a href="#tracka">Track A</a>.</p></div>
   </div></details>
 
-<details><summary>"Nobody ever called me back." / "I filled that out a year ago and never heard anything."</summary><div class="det">
+<details><summary>"I never got coverage." / "Nobody ever called me back." / "I filled that out a year ago and never heard anything."</summary><div class="det">
     <p class="say">"I'm not sure why the heck this was never handled. Could be for quite a few reasons, but <strong>I was raised better than to make excuses. Bottom line: I'm one of the managers, and it's my job to make sure we get this handled today</strong> and make sure you have the proper coverage your family needs. So let's get it handled. <strong>Five minutes, you can cut me off any time. Fair enough?</strong>"</p>
-    <div class="cue"><span class="tag t-note">Note</span><p>Own it; don't blame the last agent or the lead company. The same line opens Track B when they have nothing. Nick's line.</p></div>
+    <div class="cue"><span class="tag t-note">Note</span><p>Own it; don't blame the last agent or the lead company. Nick's line. It's the first line of <a href="#trackb">Track B</a>, so both of these go straight there.</p></div>
   </div></details>
 
   <details><summary>"Who the hell is this?" / "Stop calling me!" (angry)</summary><div class="det">
@@ -957,11 +976,6 @@ p.agent{color:var(--muted)}
   <details><summary>"Are you with the VA?"</summary><div class="det">
     <p class="say">"No sir, thank you for asking. I'm a licensed independent agent, what they call the private sector. Most vets I talk to either had SGLI while they were in, or switched to VGLI when they got out. VGLI is term coverage, and the price goes up every five years as you get older, so it can get expensive. <strong>My job is to make sure you're not overpaying.</strong> I work with <em>[number]</em> carriers, so I can shop it around and show you if there's something better. <strong>And if what you have is the best deal, I'll tell you that too. Five minutes, you can cut me off any time. Fair enough?</strong>"</p>
     <div class="cue"><span class="tag t-note">Note</span><p>Fill in your real carrier count. Don't say "all the carriers in the nation." SGLI only covers people while they serve, so don't describe SGLI as increasing. That's VGLI. End on "Fair enough?", never on "you've got something in place, right?"; that yes is a hang-up.</p></div>
-  </div></details>
-
-  <details><summary>"Not interested."</summary><div class="det">
-    <p class="say">"<strong>Are we talking about the same thing?</strong> <em>[pause]</em> This is the life insurance request you put in for veterans, about <em>[a year]</em> ago. <strong>Did someone already go over it with you, did you not qualify, or was it too expensive?</strong>"</p>
-    <div class="cue"><span class="tag t-note">Note</span><p>Soft, a little surprised. Don't accept the first no. Most of the time they think this is a VA call or a cold call about something else. Whatever they answer is a branch: already set up → "I already have coverage." Didn't qualify → "I didn't qualify." Too expensive → "Fixed income." Don't need it → "I don't need it." A flat second "not interested" → Second no.</p></div>
   </div></details>
 
   <details><summary>"I get these calls nonstop."</summary><div class="det">
@@ -983,9 +997,9 @@ p.agent{color:var(--muted)}
     </div>
   </div></details>
 
-  <details><summary>"My agent takes care of me."</summary><div class="det">
-    <p class="say">"Glad to hear it. Then this is <strong>a second set of eyes and it costs you nothing.</strong> If everything checks out, <strong>you'll know your agent did right by you. When's the last time he called you just to check on it?</strong>"</p>
-    <div class="cue"><span class="tag t-note">Note</span><p>Most say never. Let that land, then the hook. "He checks in all the time" → treat it as "It's fine, I'm good."</p></div>
+  <details><summary>"My agent takes care of me." / "I already have an agent."</summary><div class="det">
+    <p class="say">"No problem at all, <em>[First Name]</em>, I'm glad you've got somebody. Firstly, <strong>I do want to say thank you for your service</strong>, I deeply appreciate your sacrifice. I'm just here to work for our veterans, and all I do is <strong>make sure your policy was set up correctly.</strong> If it was, I close it out. <strong>Did you already receive that policy packet in the mail for your coverage?</strong>"</p>
+    <div class="cue"><span class="tag t-note">Note</span><p>Nick's rule for this one: "no problem," lower the guard with the thank-you, and go to the policy packet. The whole goal is to check the policy and make sure they're set up correctly. If they were, close it out. If not, you fix it, because a lot of the time veterans are lied to. Never say that about their agent out loud. Already thanked him? Skip that sentence. "He checks in all the time" → treat it as "It's fine, I'm good."</p></div>
   </div></details>
 
   <details><summary>"I have VGLI." / "I kept my military insurance."</summary><div class="det">
@@ -1109,7 +1123,7 @@ p.agent{color:var(--muted)}
 
   <details><summary>Second no / third no · the close-out rule</summary><div class="det">
     <p class="agent">The second no gets one more question, and it has to fit what they just said.</p>
-    <div class="step">After "I'm all set" / "none of your business" / "I'm good":</div>
+    <div class="step">After "none of your business" / "it's fine, I'm good":</div>
     <p class="say">"Understood. One question and I'm off your phone, just so I note the file right: <strong>when they set it up, did they read you the health questions one at a time, or fly through them?</strong>"</p>
     <div class="step">After "I've got money saved":</div>
     <p class="say">"Fair enough. Last thing so I note the file right: <strong>is that money somewhere <em>[BENEFICIARY]</em> can get to it the week after, yes or no?</strong>"</p>
@@ -1117,7 +1131,7 @@ p.agent{color:var(--muted)}
     <p class="say">"Understood. Last thing so I note the file right: <strong>is it that you figure they won't take you, or you just don't want it?</strong>"</p>
     <div class="step">After "I didn't qualify":</div>
     <p class="say">"Understood. <strong>Did they at least tell you what it was for?</strong> <em>[pause]</em> Because that's exactly what I'd need to find a carrier that takes it."</p>
-    <div class="step">After not interested / don't need it / fixed income / nobody called me back:</div>
+    <div class="step">After not interested / I'm all set / don't need it / fixed income:</div>
     <p class="say">"Fair enough. Last thing, and I'm only asking because it changes what I do with your file: <strong>did you get it handled somewhere else, or you just don't want it anymore?</strong>"</p>
     <div class="step">Third no:</div>
     <p class="say">"Understood. I'll make a note on the file. If anything changes, you've got my number."</p>
@@ -1128,7 +1142,7 @@ p.agent{color:var(--muted)}
 </section>
 
 </main>
-<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.1 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
+<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.2 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
 
 <script>
 (function(){
@@ -1142,25 +1156,37 @@ p.agent{color:var(--muted)}
     booked:{label:"Callback booked · send the confirmation text before your next dial", href:"#book", cls:"end"},
     dnc:{label:"Take them off the list today", cls:"end end-dnc"}
   };
-  /* every pushback branch is reachable from the opener, the veteran question and the packet question */
-  var FORK=[["I already have coverage / I got that handled","hascov"],["I'm all set","allset"],["None of your business / I'll talk to my agent","nyb"],["I have VGLI / my military insurance","vgli"],["My agent takes care of me","agent"],["I have a $10,000 VA policy I don't pay for","sdvi"],["I'll just go through the VA","viava"],["The VA takes care of my burial","burial"],["I don't have a policy / never got coverage","nothing"],["I'm on a fixed income / can't afford anything","fixed"],["I've got money saved / my kids will handle it","saved"],["I'm too old / they won't cover me","tooold"]];
-  var PUSH=[["Who the hell is this? / Stop calling me! (angry)","hostile"],["Are you with the VA?","va"],["Not interested","notint"],["Nobody ever called me back","nocall"],["I don't remember filling anything out","noremember"],["How did you get my number?","hownum"],["Is this a scam?","scam"],["Just mail me something","mail"],["I'm busy / at work / driving","busy"]];
-  var VETQ=[["Yes / yes sir","thanks"],["No, it was my husband / I'm the spouse","spouse"],["That's not me / wrong person","wrong"],["What review? / What's this about?","what"]].concat(FORK).concat(PUSH);
-  var PACKET=[["Yes, I got it","hascov"],["No / what packet? / never got anything","nopacket"]].concat(FORK).concat(PUSH);
+  /* objections are grouped so the list stays short; every answer is still one or two taps away */
+  var OBJ=[["I already have coverage / I got that handled","hascov"],["Not interested / I'm all set / I'm good","brush"],["My agent takes care of me / I already have an agent","agent"],["None of your business / I'll talk to my agent","nyb"],["I never got coverage / nobody ever called me back","nothing"],["The VA / my military insurance","gva"],["Who are you? / Is this a scam? / How'd you get my number?","gwho"],["Can't afford it / don't need it / too old","gmoney"],["I'm busy / just mail me something","gnow"],["Who the hell is this? / Stop calling me! (angry)","hostile"]];
+  var VETQ=[["Yes / yes sir","thanks"],["No","notvet"],["It was my husband / I'm the spouse","spouse"],["That's not me / wrong person","wrong"],["What review? / What's this about?","what"]].concat(OBJ);
+  var PACKET=[["Yes, I got it","hascov"],["No / what packet? / never got anything","nopacket"]].concat(OBJ);
   var PRICE=[["Gives the price","checkit"],["I don't know / it comes out of my account","checkdk"],["None of your business","nyb"],["Why do you need to know that?","whyrev"]];
   var N = {
     start:{t:"The opener", say:"Hey, [First Name], this is [Agent]. I was just calling because your name came across my desk here for review. Have you been getting a lot of calls from people just trying to sell you life insurance recently?", cue:"Word for word from the video. Whatever they answer, you take their side and go to the veteran question. A vet who starts venting about the calls is doing exactly what the question is built for, so let him.",
-      r:[["Yes / all the time / nonstop","calls"],["No / not really","callsno"],["What review? / What's this about?","what"]].concat(FORK).concat(PUSH).concat([["Take me off your list","dnc"]])},
+      r:[["Yes / all the time / nonstop","calls"],["No / not really","callsno"],["What review? / What's this about?","what"]].concat(OBJ).concat([["Take me off your list","dnc"]])},
     callsno:{t:"No / not really", say:"Okay, good, I'm glad to hear that. We've been seeing it happen quite recently with our veterans. I mean, you are an honorably discharged veteran, correct?", cue:"Not in the video; he only shows the yes. Same line without the \"oh my gosh.\"",
       r:VETQ},
     thanks:{t:"Yes, I'm a veteran", say:"Well, yeah, firstly, I do want to say thank you for your service, [First Name]. I deeply appreciate your sacrifice. You see, [my father and his father were in the Army]. So I'm just here to work for our veterans. And I can guarantee you that I will be the last person that you have to speak with about this here today. {P} And did you already receive that policy packet in the mail for your coverage, [First Name]?", cue:"The family line in brackets is Nick's, and it's true for him. Say your own, and only if it's true: a parent, a grandparent, a brother or sister, a spouse, or your own service. No connection? Skip that one sentence. A vet will ask which ship or which unit, and a made-up answer ends the call. The packet question assumes they got covered, and most aged leads did.",
       r:PACKET},
+    notvet:{t:"No", say:"Okay, no problem at all, [First Name], that doesn't change a thing on my end. I'm just here to make sure you're taken care of, and I can guarantee you that I will be the last person that you have to speak with about this here today. {P} And did you already receive that policy packet in the mail for your coverage?", cue:"Not in the video. Don't ask why, and never ask about the discharge. This coverage is private, so it doesn't depend on being a veteran or on what kind of discharge he got. Skip the thank-you for service and the family line. If he says the discharge was dishonorable, leave the VA answers out later; VA benefits like the burial allowance aren't paid after a dishonorable discharge.",
+      r:PACKET},
     spouse:{t:"I'm the spouse", say:"Okay, thank you for letting me know. I'm just here to work for our veterans and their families, and I can guarantee you that I will be the last person that you have to speak with about this here today. {P} And did you already receive that policy packet in the mail for your coverage?", cue:"Not in the video. Skip the thank-you for service and the family line; keep the rest. If the veteran has passed, slow down and say you're sorry before anything else.",
       r:PACKET},
+    gva:{t:"The VA / my military insurance", pick:true, say:"", cue:"Which one did they say?",
+      r:[["Are you with the VA?","va"],["I have VGLI / my military insurance","vgli"],["I have a $10,000 VA policy I don't pay for","sdvi"],["I'll just go through the VA","viava"],["The VA takes care of my burial","burial"],["My wife gets my benefits","dic"]]},
+    gwho:{t:"Who are you? / Where'd you get my info?", pick:true, say:"", cue:"Which one did they say?",
+      r:[["Is this a scam?","scam"],["How did you get my number?","hownum"],["I don't remember filling anything out","noremember"],["Are you with the VA?","va"],["What review? / What's this about?","what"]]},
+    gmoney:{t:"Can't afford it / don't need it / too old", pick:true, say:"", cue:"Which one did they say?",
+      r:[["I'm on a fixed income / can't afford anything","fixed"],["I've got money saved / my kids will handle it","saved"],["I'm too old / they won't cover me","tooold"],["I didn't qualify / I got declined","declined"],["I don't need it","noneed"]]},
+    gnow:{t:"I'm busy / just mail me something", pick:true, say:"", cue:"Which one did they say?",
+      r:[["I'm busy / at work / driving","busy"],["Just mail me something","mail"]]},
+    brush:{t:"Not interested / I'm all set", say:"No problem, [First Name]. I'm not here to sell you anything. I'm just making sure your policy was set up correctly, and if it was, I close it out and I'm the last person you have to speak with about this. Did you already receive that policy packet in the mail for your coverage?",
+      cue:"One answer for all three: not interested, I'm all set, I'm good. Agree fast, one reason, straight to the packet question, no gap. If they tell you why (didn't qualify, too expensive, don't need it), use that answer. A second one is the second no.",
+      r:[["Yes, I got it","hascov"],["No / what packet?","nopacket"],["Second \"not interested\" / \"I'm all set\"","second"],["I didn't qualify","declined"],["It was too expensive","fixed"],["I don't need it","noneed"],["None of your business","nyb"],["Hangs up","hungup"]]},
     packetq:{t:"Okay", say:"And did you already receive that policy packet in the mail for your coverage, [First Name]?", cue:"Back on the script. This is the question that picks the path.",
       r:PACKET},
     nopacket:{t:"No / what packet?", say:"Okay, that's exactly the kind of thing I'm reviewing. Did you end up getting coverage put in place, or did that never get taken care of?", cue:"Not in the video. It's an either-or, so there's no yes-or-no to hang up on. Coverage in place goes to the policy check. Never taken care of is Track B, and the manager line fits it.",
-      r:[["I got coverage","hascov"],["It never got taken care of / I have nothing","nothing"],["None of your business","nyb"],["Not interested","notint"],["I don't remember filling anything out","noremember"]]},
+      r:[["I got coverage","hascov"],["It never got taken care of / I have nothing","nothing"],["None of your business","nyb"],["Not interested / I'm all set","brush"],["I don't remember filling anything out","noremember"]]},
     price:{t:"Gives the amount", say:"Okay, that's a good one to go with there. And how much are they currently charging you?", cue:"Write both numbers down. The amount and the monthly price are all you need to run it.",
       r:PRICE},
     pricedk:{t:"Doesn't remember the amount", say:"Okay, no problem. And how much are they currently charging you?", cue:"The price alone still tells you a lot. Get the amount later, off the policy packet.",
@@ -1170,9 +1196,6 @@ p.agent{color:var(--muted)}
     whyrev:{t:"Why do you need to know that?", say:"Fair question. My job is just to make sure everything was set up correctly and you're not paying more than you should for what you've got. If it all checks out, I'll tell you that, and I'll be the last person you have to speak with about this. So how much are they currently charging you?", cue:"Not in the video; built from his reason and Nick's. One reason, then the same question again. Never say or hint that their agent did something wrong.",
       r:[["Gives the price","checkit"],["Gives the amount first","price"],["None of your business","nyb"],["It's fine, I'm good","fine"]]},
     vfix:{t:"That's wrong", say:"No problem, let me fix that on my end. What should it be? {P} Got it.", r:[["Fixed","packetq"]]},
-    allset:{t:"I'm all set.", say:"I'm sure you are, and that's all this review is. If it was set up right, I close it out and I'm the last person you have to speak with about this. Five minutes. Fair enough?",
-      cue:"Agree fast, one reason, \"Fair enough?\", no gap. A second \"I'm all set\" is the second no.",
-      r:[["Okay / fine","hascov"],["Second \"I'm all set\"","secondhq"],["None of your business","nyb"],["Hangs up","hungup"]]},
     nyb:{t:"None of your business. / I'll talk to my agent.", say:"Understood, and I'm not asking who it's with. The only thing I check is whether the health questions were read to you one at a time, because that's what's getting veteran policies cancelled. If they were, you're good and I'm gone. Fair enough?",
       cue:"Don't argue and don't repeat the question they just refused. Give them the one thing you check, then \"Fair enough?\" If they say \"stop calling me,\" that's the list, today.",
       r:[["Okay / fine","hascov"],["Still no","secondhq"],["Stop calling me","dnc"],["Hangs up","hungup"]]},
@@ -1183,7 +1206,7 @@ p.agent{color:var(--muted)}
 
     hascov:{t:"They have coverage", say:"Okay, great. I'm glad that you got that, [First Name]. And which coverage option did you end up going with for your policy?", cue:"Word for word from the video. Coverage option means the amount: $10,000, $20,000, whatever they picked. You're not asking who it's with; that comes later in the review.",
       r:[["Gives the amount","price"],["I don't remember / not sure","pricedk"],["None of your business","nyb"],["Why do you need to know that?","whyrev"],["I have VGLI / my military insurance","vgli"],["A $10,000 VA policy I don't pay for","sdvi"],["My agent takes care of me","agent"],["It's fine, I'm good","fine"]]},
-    nothing:{t:"They have nothing", say:"Got it.", cue:"Into Track B. The manager line is the first thing you say there. Then re-find the why.", end:"trackb"},
+    nothing:{t:"They have nothing / nobody called back", say:"Got it.", cue:"Into Track B. The manager line is the first thing you say there, and it answers \"nobody ever called me back\" too. Then re-find the why.", end:"trackb"},
 
     vgli:{t:"I have VGLI.", say:"Okay, good, that's the group policy you kept from the service. How much is it for, and what's it running you a month right now? {P} And has the price gone up on you since you got out?",
       cue:"VGLI is five-year term, so the price steps up every five years. Per $100,000 a month: $29 at 50, $50 at 55, $85 at 60, $138 at 65, $215 at 70, $385 at 75, $440 at 80. Know their next band; don't lecture them with it. Let them tell you it's gone up, then the hook, same as any policy. VGLI never gets cancelled until the new policy is approved; for a lot of vets the right answer is keep it and add a small permanent policy underneath it.",
@@ -1193,9 +1216,9 @@ p.agent{color:var(--muted)}
     fine:{t:"It's fine, I'm good.", say:"I believe you, and most of the time it is. The one thing I check is whether the health questions were read to you one by one, because that's what gets policies cancelled after the fact, and on veterans it happens more than anywhere else. Five minutes, and if it's clean, you know it's solid. Fair enough?",
       cue:"Don't argue about the policy, and don't ask who it's with yet; that comes in the review. A second \"I'm good\" is the second no.",
       r:[["Okay / fine","hascov"],["Second \"I'm good\"","secondhq"],["None of your business","nyb"]]},
-    agent:{t:"My agent takes care of me.", say:"Glad to hear it. Then this is a second set of eyes and it costs you nothing. If everything checks out, you'll know your agent did right by you. When's the last time he called you just to check on it?",
-      cue:"Most say never. Let that land, then the hook.",
-      r:[["Never / a while ago","hascov"],["He checks in all the time","fine"]]},
+    agent:{t:"My agent takes care of me.", say:"No problem at all, [First Name], I'm glad you've got somebody. Firstly, I do want to say thank you for your service, I deeply appreciate your sacrifice. I'm just here to work for our veterans, and all I do is make sure your policy was set up correctly. If it was, I close it out. Did you already receive that policy packet in the mail for your coverage?",
+      cue:"Nick's rule for this one: \"no problem,\" lower the guard with the thank-you, and go to the policy packet. The whole goal is to check the policy and make sure they're set up correctly. If they were, close it out. If not, you fix it, because a lot of the time veterans are lied to. Never say that about their agent out loud. Already thanked him? Skip that sentence.",
+      r:[["Yes, I got it","hascov"],["No / what packet?","nopacket"],["He checks in all the time / it's fine","fine"],["None of your business","nyb"],["Not interested / I'm all set","brush"]]},
 
     sdvi:{t:"I have a $10,000 VA policy I don't pay for.", say:"That's great, and honestly, keep that policy. It's free, and you can't get it anymore, so whatever we do, that one stays exactly where it is.",
       cue:"This is usually the VA's S-DVI policy. Totally disabled vets can have the premiums waived on up to $10,000. The VA stopped taking new S-DVI applications at the end of 2022, so it can't be replaced. Never tell them to cancel it.",
@@ -1234,16 +1257,16 @@ p.agent{color:var(--muted)}
 
     va:{t:"Are you with the VA?", say:"No sir, thank you for asking. I'm a licensed independent agent, what they call the private sector. Most vets I talk to either had SGLI while they were in, or switched to VGLI when they got out. VGLI is term coverage, and the price goes up every five years as you get older, so it can get expensive. My job is to make sure you're not overpaying. I work with [number] carriers, so I can shop it around and show you if there's something better. And if what you have is the best deal, I'll tell you that too. Five minutes, you can cut me off any time. Fair enough?",
       cue:"Fill in your real carrier count. Don't say \"all the carriers in the nation.\" SGLI only covers people while they serve, so don't describe SGLI as increasing. That's VGLI. Then back to the packet question.",
-      r:[["Okay / fine","packetq"],["I have VGLI","vgli"],["I already have coverage","hascov"],["I'm all set","allset"],["None of your business","nyb"],["Not interested","notint"]]},
+      r:[["Okay / fine","packetq"],["I have VGLI","vgli"],["I already have coverage","hascov"],["Not interested / I'm all set","brush"],["None of your business","nyb"]]},
     scam:{t:"Is this a scam?", say:"Fair question, and I'd rather you ask it than not. My name and license number are in the text I sent you. Pull it up and look me up on the state insurance department website while we talk. I'm not the VA, and I'm not calling about your VA benefits. This is the life insurance request you sent in for veterans, and your name came across my desk for review. Five minutes, you can cut me off any time. Fair enough?",
       cue:"Calm and straight. If they never got the text, send it now, while they're on the line.",
-      r:[["Okay / fine","packetq"],["I already have coverage","hascov"],["I'm all set","allset"],["Not interested","notint"]]},
+      r:[["Okay / fine","packetq"],["I already have coverage","hascov"],["Not interested / I'm all set","brush"]]},
     hownum:{t:"How did you get my number?", say:"From the request you sent in for life insurance for veterans. It shows here you're in [State], with a date of birth of [DOB], is that correct?",
       cue:"Answer it, re-verify the file, and go straight back to the packet question like they never asked.",
       r:[["Yes, that's right","packetq"],["No, that's wrong","vfix"],["I don't remember filling anything out","noremember"],["Is this a scam?","scam"]]},
     what:{t:"What review? / What's this about?", say:"Yeah, of course. This is [Agent], and I was just calling because your name came across my desk here for review. Have you been getting a lot of calls from people just trying to sell you life insurance recently?",
       cue:"Nick's rule: say the intro again, the same way, and keep going with the script. Don't explain.",
-      r:[["Yes / all the time / nonstop","calls"],["No / not really","callsno"],["Asks again: what review?","what2"]].concat(FORK).concat(PUSH)},
+      r:[["Yes / all the time / nonstop","calls"],["No / not really","callsno"],["Asks again: what review?","what2"]].concat(OBJ)},
     what2:{t:"Asks a second time", say:"A while back you sent in a request for life insurance for veterans, and your name came across my desk here for review. I'm just here to work for our veterans, and I can guarantee you that I will be the last person that you have to speak with about this here today. Did you already receive that policy packet in the mail for your coverage?",
       cue:"Only on the second ask. One breath, then straight to the packet question like they never asked.",
       r:PACKET},
@@ -1255,7 +1278,7 @@ p.agent{color:var(--muted)}
       r:[["Yes, that's right","packetq"],["No, that's wrong","vfix"],["Pushes again: I really didn't fill anything out","never"],["Are you with the VA?","va"]]},
     never:{t:"I never did that.", say:"Yeah, no worries. Either way, your name came across my desk here for review, so let me make sure your file's right. Did you already receive that policy packet in the mail for your coverage?",
       cue:"It's a brush-off. Don't argue about the form, it doesn't matter. You have them on the phone, so roll through it.",
-      r:[["Yes, I got it","hascov"],["No / what packet?","nopacket"],["That's not me / wrong person","wrong"],["Not interested","notint"]]},
+      r:[["Yes, I got it","hascov"],["No / what packet?","nopacket"],["That's not me / wrong person","wrong"],["Not interested / I'm all set","brush"]]},
     wrong:{t:"Wrong person", say:"Sorry about that, I'll fix it on my end. Have a good day.", cue:"Mark the file as wrong person.", end:"close"},
     mail:{t:"Just mail me something.", say:"I hear you. Here's the thing, though. There are a million different quotes out there, and they're all just starting points. Until the application actually goes in, it's like throwing spaghetti at the wall and hoping it sticks. I could mail you ten quotes today, but if you don't get approved for them, we're back to the drawing board. The only way to know your real price is to submit it and see what the carrier comes back with. Let me ask you a few quick questions so we're working with real numbers, not guesses. Fair enough?",
       r:[["Okay / fine","packetq"],["Still wants it mailed","mail2"]]},
@@ -1267,12 +1290,6 @@ p.agent{color:var(--muted)}
       r:[["Yes, I got it","hascov"],["No / what packet?","nopacket"],["Really can't right now","book"]]},
     book:{t:"Really can't right now", say:"Okay, got it. Is there a better time later today, or tomorrow? {P} [Day] at [time]? Alright, great. Can you do me a favor real quick? I'm going to send you a confirmation text. My name's [Agent]. Just reply with the letter C for confirm, okay? All my credentials will be on there. Alright, sir, have a good one.",
       cue:"Same day or tomorrow, at a specific time. If they say \"whenever,\" you pick two times. Send the confirmation text before your next dial and call back on the dot. Nick's live call, 10/31.", end:"booked"},
-    nocall:{t:"Nobody ever called me back. / I filled that out a year ago.", say:"I'm not sure why the heck this was never handled. Could be for quite a few reasons, but I was raised better than to make excuses. Bottom line: I'm one of the managers, and it's my job to make sure we get this handled today and make sure you have the proper coverage your family needs. So let's get it handled. Five minutes, you can cut me off any time. Fair enough?",
-      cue:"Own it; don't blame the last agent or the lead company. Nick's line.",
-      r:[["Okay / fine","nopacket"],["I got something since then","hascov"],["Still no","second"]]},
-    notint:{t:"Not interested.", say:"Are we talking about the same thing? {P} This is the life insurance request you put in for veterans, about [a year] ago. Did someone already go over it with you, did you not qualify, or was it too expensive?",
-      cue:"Soft, a little surprised. Don't accept the first no. Most of the time they think this is a VA call or a cold call about something else.",
-      r:[["Someone already set me up","hascov2"],["I didn't qualify","declined"],["It was too expensive","fixed"],["I don't need it","noneed"],["Just not interested (again)","second"]]},
     declined:{t:"I didn't qualify.", say:"Really? Did they tell you why? {P} Every carrier reads the same condition differently, and I work with [number] of them. Let me ask a couple quick health questions and I'll tell you straight if I've got one for you. Fair?",
       cue:"Into Track B; the health questions in Qualifying decide it. If nothing's day one, a graded plan and VALife (with a VA rating) are both honest answers.",
       r:[["Okay","nothing"],["Still no","seconddec"]]},
@@ -1280,9 +1297,9 @@ p.agent{color:var(--muted)}
       cue:"They're trying to get you off the phone. Make them say the actual reason.",
       r:[["The VA takes care of my burial","burial"],["I've got money saved / my kids","saved"],["I have coverage now","hascov2"],["Just don't want it","second"]]},
     second:{t:"Second no", say:"Fair enough. Last thing, and I'm only asking because it changes what I do with your file: did you get it handled somewhere else, or you just don't want it anymore?",
-      cue:"Last ask, and it has to fit what they just said. This one is for the need-and-price branches (not interested, don't need it, fixed income, nobody called me back). \"Handled somewhere else\" is information, not a no: it's a policy to review. \"Don't want it\" is the third no.",
+      cue:"Last ask, and it has to fit what they just said. This one is for the brush-off and the need-and-price branches (not interested, I'm all set, don't need it, fixed income). \"Handled somewhere else\" is information, not a no: it's a policy to review. \"Don't want it\" is the third no.",
       r:[["Got it handled somewhere else","hascov2"],["Don't want it","closeout"],["Hangs up","hungup"]]},
-    secondhq:{t:"Still no (after \"none of your business\" / \"I'm all set\" / \"I'm good\")", say:"Understood. One question and I'm off your phone, just so I note the file right: when they set it up, did they read you the health questions one at a time, or fly through them?",
+    secondhq:{t:"Still no (after \"none of your business\" / \"it's fine, I'm good\")", say:"Understood. One question and I'm off your phone, just so I note the file right: when they set it up, did they read you the health questions one at a time, or fly through them?",
       cue:"He just refused to share anything, so the second ask can't be about price or need; it's the one yes-or-no that matches what you said you check. Read them one at a time means he's solid: close the file and mean it. Flew through or not sure is the five minutes. A third brush-off closes it.",
       r:[["Read them one at a time","solid"],["Flew through / not sure","hascov"],["Third no","closeout"],["Hangs up","hungup"]]},
     solid:{t:"They read them one at a time", say:"Then you're solid, and that's all I needed. I'll close your file on my end. Have a good one, sir.",
