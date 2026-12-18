@@ -426,7 +426,7 @@ p.agent{color:var(--muted)}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.5</div>
+  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.6</div>
   <h1>Veteran Aged-Lead Intro Script.</h1>
   <p class="lede">For aged veteran leads (a year or older). Most of these veterans already have coverage, so the main play is a policy review, not a cold pitch. Fill in your name, agency, license number and carrier count before you dial.</p>
   <div class="legend-read"><span><i></i>Black serif in a card: say it word for word.</span><span><i class="g"></i>Gray text: for you. Don't read it to the client.</span></div>
@@ -584,6 +584,11 @@ p.agent{color:var(--muted)}
         <p class="say">"Okay, that's exactly the kind of thing I'm reviewing. <strong>Did you end up getting coverage put in place, or did that never get taken care of?</strong>"</p>
         <div class="cue"><span class="tag t-note">Note</span><p>Not in the video. Coverage in place goes back to "which coverage option." Never taken care of is <a href="#trackb">Track B</a>, and the manager line fits it.</p></div>
       </div>
+    </div>
+    <div class="branch box c-blue">
+      <div class="step">If they say "I already have coverage" / "I got that handled" (before you've asked about the packet):</div>
+      <p class="say">"<strong>Really? Huh. Maybe our wires got crossed, your file's still open on our end.</strong> Let me triple check here. <strong>Do you remember which company you got set up with?</strong> I can pull it up, because I work with all the carriers."</p>
+      <div class="cue"><span class="tag t-note">Note</span><p>The P3 Power answer, word for word. Never ask if they want more coverage; that's a yes-or-no and they'll say no every time. This is the one place you ask the company up front. Whatever they tell you, go on to the policy check; if they bristle, it's "None of your business."</p></div>
     </div>
     <div class="branch box c-blue">
       <div class="step">If they say "What review?" / "What's this about?":</div>
@@ -991,9 +996,9 @@ p.agent{color:var(--muted)}
     <div class="cue"><span class="tag t-imp">Important</span><p>This is the answer the opener is asking for. Take their side, confirm they're a veteran, and keep going with the script. Don't knock the other callers by name. Don't offer to take them off the list; if they ask, do it today. The line that lands at the end of the call: "Stop filling out the veteran forms online. Every one gives another agent consent to call you."</p></div>
   </div></details>
 
-  <details><summary>"I already have coverage." / "It's fine, I'm good."</summary><div class="det">
-    <p class="say">"Okay, great. I'm glad that you got that, <em>[First Name]</em>. And <strong>which coverage option did you end up going with for your policy?</strong>"</p>
-    <div class="cue"><span class="tag t-note">Note</span><p>"I already have coverage" isn't pushback anymore; it's the answer the script is looking for. Go straight into the policy check: the amount, then what they're charging. Don't ask who it's with here.</p></div>
+  <details><summary>"I already have coverage." / "I got that handled." / "It's fine, I'm good."</summary><div class="det">
+    <p class="say">"<strong>Really? Huh. Maybe our wires got crossed, your file's still open on our end.</strong> Let me triple check here. <strong>Do you remember which company you got set up with?</strong> I can pull it up, because I work with all the carriers."</p>
+    <div class="cue"><span class="tag t-note">Note</span><p>The P3 Power answer, word for word. Never ask if they want more coverage; that's a yes-or-no and they'll say no every time. This is the one place you ask the company up front. Whatever they tell you, go on to the policy check; if they bristle, it's "None of your business." The policy check is next: which coverage option they went with, then what they're charging.</p></div>
     <div class="branch box c-blue">
       <div class="step">If it comes out later, after "not interested" or a second no:</div>
       <p class="say">"Good, then <strong>I'm not here to sell you a second policy.</strong> I'm here to make sure the one you have <strong>actually pays out the way you think.</strong> When's the last time someone went over it with you?"</p>
@@ -1150,7 +1155,7 @@ p.agent{color:var(--muted)}
 </section>
 
 </main>
-<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.5 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
+<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.6 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
 
 <script>
 (function(){
@@ -1168,7 +1173,7 @@ p.agent{color:var(--muted)}
     dnc:{label:"Take them off the list today", cls:"end end-dnc"}
   };
   /* objections are grouped so the list stays short; every answer is still one or two taps away */
-  var OBJ=[["I already have coverage / I got that handled","hascov"],["Not interested / I'm all set / I'm good","brush"],["My agent takes care of me / I already have an agent","agent"],["None of your business / I'll talk to my agent","nyb"],["I never got coverage / nobody ever called me back","nothing"],["The VA / my military insurance","gva"],["Who are you? / Is this a scam? / How'd you get my number?","gwho"],["Can't afford it / don't need it / too old","gmoney"],["I'm busy / just mail me something","gnow"],["Who the hell is this? / Stop calling me! (angry)","hostile"]];
+  var OBJ=[["I already have coverage / I got that handled","wires"],["Not interested / I'm all set / I'm good","brush"],["My agent takes care of me / I already have an agent","agent"],["None of your business / I'll talk to my agent","nyb"],["I never got coverage / nobody ever called me back","nothing"],["The VA / my military insurance","gva"],["Who are you? / Is this a scam? / How'd you get my number?","gwho"],["Can't afford it / don't need it / too old","gmoney"],["I'm busy / just mail me something","gnow"],["Who the hell is this? / Stop calling me! (angry)","hostile"]];
   var VETQ=[["Yes / yes sir","thanks"],["No","notvet"],["It was my husband / I'm the spouse","spouse"],["That's not me / wrong person","wrong"],["What review? / What's this about?","what"]].concat(OBJ);
   var PACKET=[["Yes, I got it","hascov"],["No / what packet? / never got anything","nopacket"]].concat(OBJ);
   var N = {
@@ -1207,6 +1212,8 @@ p.agent{color:var(--muted)}
       r:[["Calms down / answers","hascov"],["I don't have any life insurance","nothing"],["Second \"stop calling me\"","dnc"],["Hangs up","hungup"]]},
     hungup:{t:"Hangs up", say:"", cue:"Mark the file \"hung up at opener.\" Redial once later today, leave the voicemail if they don't pick up. Most hang-ups are reflex, not a decision.", end:"hungup"},
 
+    wires:{t:"I already have coverage", say:"Really? Huh. Maybe our wires got crossed, your file's still open on our end. Let me triple check here. Do you remember which company you got set up with? I can pull it up, because I work with all the carriers.", cue:"The P3 Power answer, word for word. Never ask if they want more coverage; that's a yes-or-no and they'll say no every time. This is the one place you ask the company up front. Whatever they tell you, go on to the policy check; if they bristle, it's \"None of your business.\"",
+      r:[["Names the company / doesn't remember","hascov"],["None of your business","nyb"],["My agent takes care of me","agent"],["It's fine, I'm good","fine"]]},
     hascov:{t:"They have coverage", say:"", cue:"They got the packet, or they told you they have coverage. That's Track A. Tap below and the policy check is the next line.", end:"tracka"},
     nothing:{t:"They have nothing / nobody called back", say:"Got it.", cue:"Into Track B. The manager line is the first thing you say there, and it answers \"nobody ever called me back\" too. Then re-find the why.", end:"trackb"},
 
@@ -1259,10 +1266,10 @@ p.agent{color:var(--muted)}
 
     va:{t:"Are you with the VA?", say:"No sir, thank you for asking. I'm a licensed independent agent, what they call the private sector. Most vets I talk to either had SGLI while they were in, or switched to VGLI when they got out. VGLI is term coverage, and the price goes up every five years as you get older, so it can get expensive. My job is to make sure you're not overpaying. I work with [number] carriers, so I can shop it around and show you if there's something better. And if what you have is the best deal, I'll tell you that too. Five minutes, you can cut me off any time. Fair enough?",
       cue:"Fill in your real carrier count. Don't say \"all the carriers in the nation.\" SGLI only covers people while they serve, so don't describe SGLI as increasing. That's VGLI. Then back to the packet question.",
-      r:[["Okay / fine","packetq"],["I have VGLI","vgli"],["I already have coverage","hascov"],["Not interested / I'm all set","brush"],["None of your business","nyb"]]},
+      r:[["Okay / fine","packetq"],["I have VGLI","vgli"],["I already have coverage","wires"],["Not interested / I'm all set","brush"],["None of your business","nyb"]]},
     scam:{t:"Is this a scam?", say:"Fair question, and I'd rather you ask it than not. My name and license number are in the text I sent you. Pull it up and look me up on the state insurance department website while we talk. I'm not the VA, and I'm not calling about your VA benefits. This is the life insurance request you sent in for veterans, and your name came across my desk for review. Five minutes, you can cut me off any time. Fair enough?",
       cue:"Calm and straight. If they never got the text, send it now, while they're on the line.",
-      r:[["Okay / fine","packetq"],["I already have coverage","hascov"],["Not interested / I'm all set","brush"]]},
+      r:[["Okay / fine","packetq"],["I already have coverage","wires"],["Not interested / I'm all set","brush"]]},
     hownum:{t:"How did you get my number?", say:"From the request you sent in for life insurance for veterans. It shows here you're in [State], with a date of birth of [DOB], is that correct?",
       cue:"Answer it, re-verify the file, and go straight back to the packet question like they never asked.",
       r:[["Yes, that's right","packetq"],["No, that's wrong","vfix"],["I don't remember filling anything out","noremember"],["Is this a scam?","scam"]]},
