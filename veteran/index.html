@@ -378,6 +378,8 @@ h3{font-size:18px}
 .dot.d-tracka{background:var(--ask)} .dot.d-trackb{background:var(--pause)} .dot.d-how{background:var(--go)}
 .dot.d-booked,.dot.d-push{background:var(--ask)}
 .dot.d-clean,.dot.d-hungup{background:var(--pause)}
+.dot.d-trackaq{background:var(--ask)}
+.resp button.r-d-trackaq{border-left-color:var(--ask)}
 .resp button.r-d-booked,.resp button.r-d-push{border-left-color:var(--ask)}
 .resp button.r-d-clean{border-left-color:var(--pause)}
 .dot.d-intro{background:var(--go)}
@@ -424,7 +426,7 @@ p.agent{color:var(--muted)}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.4</div>
+  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.5</div>
   <h1>Veteran Aged-Lead Intro Script.</h1>
   <p class="lede">For aged veteran leads (a year or older). Most of these veterans already have coverage, so the main play is a policy review, not a cold pitch. Fill in your name, agency, license number and carrier count before you dial.</p>
   <div class="legend-read"><span><i></i>Black serif in a card: say it word for word.</span><span><i class="g"></i>Gray text: for you. Don't read it to the client.</span></div>
@@ -575,9 +577,7 @@ p.agent{color:var(--muted)}
     <div class="pair">
       <div class="branch box c-blue">
         <div class="step">If they say yes, they got it / they have coverage:</div>
-        <p class="say">"Okay, great. I'm glad that you got that, <em>[First Name]</em>. And <strong>which coverage option did you end up going with for your policy?</strong>"</p>
-        <p class="say">"Okay, that's a good one to go with there. And <strong>how much are they currently charging you?</strong>"</p>
-        <div class="cue"><span class="tag t-go">Go</span><p>Coverage option means the amount. Write both numbers down, then <a href="#tracka">Track A</a>: check it in your quoter.</p></div>
+        <div class="cue"><span class="tag t-go">Go</span><p>That's <a href="#tracka">Track A</a>. The opener ends here; the policy check ("which coverage option did you end up going with?") is the first line of the two-paths tree. Don't ask about the packet again.</p></div>
       </div>
       <div class="branch box c-purple">
         <div class="step">If they say no / "what packet?" / never got anything:</div>
@@ -585,18 +585,11 @@ p.agent{color:var(--muted)}
         <div class="cue"><span class="tag t-note">Note</span><p>Not in the video. Coverage in place goes back to "which coverage option." Never taken care of is <a href="#trackb">Track B</a>, and the manager line fits it.</p></div>
       </div>
     </div>
-    <div class="pair">
-      <div class="branch box c-blue">
-        <div class="step">If they say "What review?" / "What's this about?":</div>
-        <p class="say">"Yeah, of course. This is <em>[Agent]</em>, and I was just calling because <strong>your name came across my desk here for review.</strong> <strong>Have you been getting a lot of calls from people just trying to sell you life insurance recently?</strong>"</p>
-        <p class="agent">Say the intro again, the same way, and keep going with the script. Only if they ask a second time:</p>
-        <p class="say">"A while back you sent in a request for life insurance for veterans, and <strong>your name came across my desk here for review.</strong> I'm just here to work for our veterans, and I can guarantee you that I will be the last person that you have to speak with about this here today. <strong>Did you already receive that policy packet in the mail for your coverage?</strong>"</p>
-      </div>
-      <div class="branch box c-blue">
-        <div class="step">If they say "Why do you need to know that?":</div>
-        <p class="say">"Fair question. My job is just to <strong>make sure everything was set up correctly and you're not paying more than you should</strong> for what you've got. If it all checks out, I'll tell you that, and I'll be the last person you have to speak with about this. <strong>So how much are they currently charging you?</strong>"</p>
-        <div class="cue"><span class="tag t-note">Note</span><p>Not in the video; built from his reason and Nick's. One reason, then the same question again. Never say or hint that their agent did something wrong.</p></div>
-      </div>
+    <div class="branch box c-blue">
+      <div class="step">If they say "What review?" / "What's this about?":</div>
+      <p class="say">"Yeah, of course. This is <em>[Agent]</em>, and I was just calling because <strong>your name came across my desk here for review.</strong> <strong>Have you been getting a lot of calls from people just trying to sell you life insurance recently?</strong>"</p>
+      <p class="agent">Say the intro again, the same way, and keep going with the script. Only if they ask a second time:</p>
+      <p class="say">"A while back you sent in a request for life insurance for veterans, and <strong>your name came across my desk here for review.</strong> I'm just here to work for our veterans, and I can guarantee you that I will be the last person that you have to speak with about this here today. <strong>Did you already receive that policy packet in the mail for your coverage?</strong>"</p>
     </div>
     <div class="pair">
       <div class="branch box c-purple">
@@ -1157,13 +1150,14 @@ p.agent{color:var(--muted)}
 </section>
 
 </main>
-<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.4 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
+<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.5 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
 
 <script>
 (function(){
   /* ---------- the opener · doc lines, plus the pushback branches ---------- */
   var E = {
-    tracka:{label:"Track A · check it in your quoter (switch to Track B the moment they say they have nothing)", href:"#tracks", bt:"paths", bn:"a2", cls:"end"},
+    tracka:{label:"They have coverage · Track A, the policy check", href:"#tracks", bt:"paths", bn:"a1", cls:"end"},
+    trackaq:{label:"You have the amount and the price · Track A, run it in your quoter", href:"#tracks", bt:"paths", bn:"a2", cls:"end"},
     trackb:{label:"They have nothing · Track B, no coverage", href:"#tracks", bt:"paths", bn:"b1", cls:"end"},
     push:{label:"Pushback · find what they said", href:"#rebuttals", cls:"end"},
     clean:{label:"Clean review · close the file and mark them do-not-call", cls:"end end-close"},
@@ -1177,7 +1171,6 @@ p.agent{color:var(--muted)}
   var OBJ=[["I already have coverage / I got that handled","hascov"],["Not interested / I'm all set / I'm good","brush"],["My agent takes care of me / I already have an agent","agent"],["None of your business / I'll talk to my agent","nyb"],["I never got coverage / nobody ever called me back","nothing"],["The VA / my military insurance","gva"],["Who are you? / Is this a scam? / How'd you get my number?","gwho"],["Can't afford it / don't need it / too old","gmoney"],["I'm busy / just mail me something","gnow"],["Who the hell is this? / Stop calling me! (angry)","hostile"]];
   var VETQ=[["Yes / yes sir","thanks"],["No","notvet"],["It was my husband / I'm the spouse","spouse"],["That's not me / wrong person","wrong"],["What review? / What's this about?","what"]].concat(OBJ);
   var PACKET=[["Yes, I got it","hascov"],["No / what packet? / never got anything","nopacket"]].concat(OBJ);
-  var PRICE=[["Gives the price","checkit"],["I don't know / it comes out of my account","checkdk"],["None of your business","nyb"],["Why do you need to know that?","whyrev"]];
   var N = {
     start:{t:"The opener", say:"Hey, [First Name], this is [Agent]. I was just calling because your name came across my desk here for review. Have you been getting a lot of calls from people just trying to sell you life insurance recently?", cue:"Word for word from the video. Whatever they answer, you take their side and go to the veteran question. A vet who starts venting about the calls is doing exactly what the question is built for, so let him.",
       r:[["Yes / all the time / nonstop","calls"],["No / not really","callsno"],["What review? / What's this about?","what"]].concat(OBJ).concat([["Take me off your list","dnc"]])},
@@ -1204,14 +1197,7 @@ p.agent{color:var(--muted)}
       r:PACKET},
     nopacket:{t:"No / what packet?", say:"Okay, that's exactly the kind of thing I'm reviewing. Did you end up getting coverage put in place, or did that never get taken care of?", cue:"Not in the video. It's an either-or, so there's no yes-or-no to hang up on. Coverage in place goes to the policy check. Never taken care of is Track B, and the manager line fits it.",
       r:[["I got coverage","hascov"],["It never got taken care of / I have nothing","nothing"],["None of your business","nyb"],["Not interested / I'm all set","brush"],["I don't remember filling anything out","noremember"]]},
-    price:{t:"Gives the amount", say:"Okay, that's a good one to go with there. And how much are they currently charging you?", cue:"Write both numbers down. The amount and the monthly price are all you need to run it.",
-      r:PRICE},
-    pricedk:{t:"Doesn't remember the amount", say:"Okay, no problem. And how much are they currently charging you?", cue:"The price alone still tells you a lot. Get the amount later, off the policy packet.",
-      r:PRICE},
-    checkit:{t:"Gives the price", say:"", cue:"You have what they're covered for and what they're paying. Pull up your quoter and make sure the agent did their job right and didn't just stick them with a super expensive policy because it was the easiest thing to write. The two outcomes are in Track A.", end:"tracka"},
-    checkdk:{t:"Doesn't know the price", say:"Okay, no problem. Do you have that policy packet handy? Grab it if you can, it'll have it right on the first page.", cue:"Not in the video. If they can't find it, keep going in Track A and get the price later; don't stall the call on it.", end:"tracka"},
-    whyrev:{t:"Why do you need to know that?", say:"Fair question. My job is just to make sure everything was set up correctly and you're not paying more than you should for what you've got. If it all checks out, I'll tell you that, and I'll be the last person you have to speak with about this. So how much are they currently charging you?", cue:"Not in the video; built from his reason and Nick's. One reason, then the same question again. Never say or hint that their agent did something wrong.",
-      r:[["Gives the price","checkit"],["Gives the amount first","price"],["None of your business","nyb"],["It's fine, I'm good","fine"]]},
+    checkit:{t:"Gives the amount and the price", say:"", cue:"You have what they're covered for and what they're paying, so skip the policy check and go straight to the quoter step.", end:"trackaq"},
     vfix:{t:"That's wrong", say:"No problem, let me fix that on my end. What should it be? {P} Got it.", r:[["Fixed","packetq"]]},
     nyb:{t:"None of your business. / I'll talk to my agent.", say:"Understood, and I'm not asking who it's with. The only thing I check is whether the health questions were read to you one at a time, because that's what's getting veteran policies cancelled. If they were, you're good and I'm gone. Fair enough?",
       cue:"Don't argue and don't repeat the question they just refused. Give them the one thing you check, then \"Fair enough?\" If they say \"stop calling me,\" that's the list, today.",
@@ -1221,8 +1207,7 @@ p.agent{color:var(--muted)}
       r:[["Calms down / answers","hascov"],["I don't have any life insurance","nothing"],["Second \"stop calling me\"","dnc"],["Hangs up","hungup"]]},
     hungup:{t:"Hangs up", say:"", cue:"Mark the file \"hung up at opener.\" Redial once later today, leave the voicemail if they don't pick up. Most hang-ups are reflex, not a decision.", end:"hungup"},
 
-    hascov:{t:"They have coverage", say:"Okay, great. I'm glad that you got that, [First Name]. And which coverage option did you end up going with for your policy?", cue:"Word for word from the video. Coverage option means the amount: $10,000, $20,000, whatever they picked. You're not asking who it's with; that comes later in the review.",
-      r:[["Gives the amount","price"],["I don't remember / not sure","pricedk"],["None of your business","nyb"],["Why do you need to know that?","whyrev"],["I have VGLI / my military insurance","vgli"],["A $10,000 VA policy I don't pay for","sdvi"],["My agent takes care of me","agent"],["It's fine, I'm good","fine"]]},
+    hascov:{t:"They have coverage", say:"", cue:"They got the packet, or they told you they have coverage. That's Track A. Tap below and the policy check is the next line.", end:"tracka"},
     nothing:{t:"They have nothing / nobody called back", say:"Got it.", cue:"Into Track B. The manager line is the first thing you say there, and it answers \"nobody ever called me back\" too. Then re-find the why.", end:"trackb"},
 
     vgli:{t:"I have VGLI.", say:"Okay, good, that's the group policy you kept from the service. How much is it for, and what's it running you a month right now? {P} And has the price gone up on you since you got out?",
@@ -1301,7 +1286,7 @@ p.agent{color:var(--muted)}
       r:[["Okay / fine","packetq"],["Still wants it mailed","mail2"]]},
     mail2:{t:"Still wants it mailed", say:"Totally fine. Two quick things so what I send is real and not a guess: who's the coverage with now, and about how much is it for? {P} Okay. And has the price ever gone up on you?",
       cue:"You're in the review questions now. Keep going; the mail never gets mentioned again.",
-      r:[["Answers","pricedk"],["I don't have any","nothing"]]},
+      r:[["Answers","hascov"],["I don't have any","nothing"]]},
     busy:{t:"I'm busy. / at work / in the middle of something", say:"Gotcha, not a problem, I'll be quick. I only need your ear for a few minutes, and you can cut me off any time. Did you already receive that policy packet in the mail for your coverage?",
       cue:"One push, straight to the packet question. If they really can't, book it; don't push twice.",
       r:[["Yes, I got it","hascov"],["No / what packet?","nopacket"],["Really can't right now","book"]]},
@@ -1377,27 +1362,32 @@ p.agent{color:var(--muted)}
   var NP = {
    "pstart": {
     "t": "Which path?",
-    "say": "And did you already receive that policy packet in the mail for your coverage, [First Name]?",
-    "cue": "The last line of the opener. It assumes they got covered, and most aged leads did. Tap what they said.",
+    "pick": true,
+    "say": "",
+    "cue": "You already asked about the policy packet at the end of the opener, so don't ask it again. Tap what they told you.",
     "r": [
      [
-      "Yes, I got it / I have coverage",
+      "They got it / they have coverage",
       "a1"
      ],
      [
-      "It never got taken care of / I have nothing",
+      "It never got taken care of / they have nothing",
       "b1"
      ]
     ]
    },
    "a1": {
     "t": "Track A · the policy check",
-    "say": "Okay, great. I'm glad that you got that, [First Name]. And which coverage option did you end up going with for your policy? {P} Okay, that's a good one to go with there. And how much are they currently charging you?",
-    "cue": "Word for word from the video. Coverage option means the amount ($10,000, $20,000, whatever they picked); you're not asking who it's with yet. Write both numbers down. Whatever amount they say, it's \"a good one to go with.\"",
+    "say": "Okay, great. I'm glad that you got that, [First Name]. And which coverage option did you end up going with for your policy?",
+    "cue": "Word for word from the video. Coverage option means the amount: $10,000, $20,000, whatever they picked. You're not asking who it's with; that comes later in the review.",
     "r": [
      [
-      "You have the amount and the price",
-      "a2"
+      "Gives the amount",
+      "a1p"
+     ],
+     [
+      "I don't remember / not sure",
+      "a1pdk"
      ],
      [
       "Why do you need to know that?",
@@ -1416,10 +1406,81 @@ p.agent{color:var(--muted)}
       "abook"
      ],
      [
+      "It's VGLI / a VA policy / my agent handles it",
+      "aother"
+     ],
+     [
       "They don't have a policy at all",
       "b1"
      ]
     ]
+   },
+   "a1p": {
+    "t": "Gives the amount",
+    "say": "Okay, that's a good one to go with there. And how much are they currently charging you?",
+    "cue": "Whatever amount they say, it's \"a good one to go with.\" Write both numbers down; the amount and the monthly price are all you need to run it.",
+    "r": [
+     [
+      "Gives the price",
+      "a2"
+     ],
+     [
+      "I don't know / it comes out of my account",
+      "a1dk"
+     ],
+     [
+      "Why do you need to know that?",
+      "awhy"
+     ],
+     [
+      "None of your business",
+      "anb"
+     ]
+    ]
+   },
+   "a1pdk": {
+    "t": "Doesn't remember the amount",
+    "say": "Okay, no problem. And how much are they currently charging you?",
+    "cue": "The price alone still tells you a lot. Get the amount later, off the policy packet.",
+    "r": [
+     [
+      "Gives the price",
+      "a2"
+     ],
+     [
+      "I don't know / it comes out of my account",
+      "a1dk"
+     ],
+     [
+      "Why do you need to know that?",
+      "awhy"
+     ],
+     [
+      "None of your business",
+      "anb"
+     ]
+    ]
+   },
+   "a1dk": {
+    "t": "Doesn't know the price",
+    "say": "Okay, no problem. Do you have that policy packet handy? Grab it if you can, it'll have it right on the first page.",
+    "cue": "If they can't find it, keep going with the rest of the review and get the price later; don't stall the call on it.",
+    "r": [
+     [
+      "They find it",
+      "a2"
+     ],
+     [
+      "They can't find it",
+      "arev"
+     ]
+    ]
+   },
+   "aother": {
+    "t": "VGLI / VA policy / their agent",
+    "say": "",
+    "cue": "Each of those has its own answer. Find what they said in Pushback, then come back to the policy check.",
+    "end": "push"
    },
    "awhy": {
     "t": "Why do you need to know that?",
@@ -1429,6 +1490,10 @@ p.agent{color:var(--muted)}
      [
       "Gives the price",
       "a2"
+     ],
+     [
+      "Gives the amount first",
+      "a1p"
      ],
      [
       "Wants the whole reason",
@@ -1472,12 +1537,16 @@ p.agent{color:var(--muted)}
    },
    "a1b": {
     "t": "Yes, I have time",
-    "say": "Perfect. So which coverage option did you end up going with for your policy? {P} And how much are they currently charging you?",
-    "cue": "Back to the two questions. Write both numbers down.",
+    "say": "Perfect. So which coverage option did you end up going with for your policy?",
+    "cue": "Back to the policy check.",
     "r": [
      [
-      "You have the amount and the price",
-      "a2"
+      "Gives the amount",
+      "a1p"
+     ],
+     [
+      "I don't remember / not sure",
+      "a1pdk"
      ],
      [
       "None of your business",
