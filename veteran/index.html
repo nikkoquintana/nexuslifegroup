@@ -420,7 +420,7 @@ p.agent{color:var(--muted)}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.0</div>
+  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.1</div>
   <h1>Veteran Aged-Lead Intro Script.</h1>
   <p class="lede">For aged veteran leads (a year or older). Most of these veterans already have coverage, so the main play is a policy review, not a cold pitch. Fill in your name, agency, license number and carrier count before you dial.</p>
   <div class="legend-read"><span><i></i>Black serif in a card: say it word for word.</span><span><i class="g"></i>Gray text: for you. Don't read it to the client.</span></div>
@@ -570,6 +570,8 @@ p.agent{color:var(--muted)}
     <div class="pair">
       <div class="branch box c-blue">
         <div class="step">If they say "What review?" / "What's this about?":</div>
+        <p class="say">"Yeah, of course. This is <em>[Agent]</em>, and I was just calling because <strong>your name came across my desk here for review.</strong> <strong>Have you been getting a lot of calls from people just trying to sell you life insurance recently?</strong>"</p>
+        <p class="agent">Say the intro again, the same way, and keep going with the script. Only if they ask a second time:</p>
         <p class="say">"A while back you sent in a request for life insurance for veterans, and <strong>your name came across my desk here for review.</strong> I'm just here to work for our veterans, and I can guarantee you that I will be the last person that you have to speak with about this here today. <strong>Did you already receive that policy packet in the mail for your coverage?</strong>"</p>
       </div>
       <div class="branch box c-blue">
@@ -1005,8 +1007,10 @@ p.agent{color:var(--muted)}
     <div class="step">How did you get my number?</div>
     <p class="say">"From the request you sent in for life insurance for veterans. It shows here you're in <em>[State]</em>, with a date of birth of <em>[DOB]</em>, <strong>is that correct?</strong>"</p>
     <div class="step">What's this about? / What review?</div>
-    <p class="say">"A while back you sent in a request for life insurance for veterans, and <strong>your name came across my desk here for review.</strong> I'm just here to work for our veterans, and I can guarantee you that I will be the last person that you have to speak with about this here today. <strong>Did you already receive that policy packet in the mail for your coverage?</strong>"</p>
-    <div class="cue"><span class="tag t-note">Note</span><p>Answer it in one breath, then straight back to the packet question like they never asked. Don't explain more than this.</p></div>
+    <p class="say">"Yeah, of course. This is <em>[Agent]</em>, and I was just calling because <strong>your name came across my desk here for review.</strong> <strong>Have you been getting a lot of calls from people just trying to sell you life insurance recently?</strong>"</p>
+        <p class="agent">Say the intro again, the same way, and keep going with the script. Only if they ask a second time:</p>
+        <p class="say">"A while back you sent in a request for life insurance for veterans, and <strong>your name came across my desk here for review.</strong> I'm just here to work for our veterans, and I can guarantee you that I will be the last person that you have to speak with about this here today. <strong>Did you already receive that policy packet in the mail for your coverage?</strong>"</p>
+    <div class="cue"><span class="tag t-note">Note</span><p>"What review?" gets the intro again, not an explanation. The longer answer is only for the second ask, and it goes straight to the packet question. Don't explain more than this.</p></div>
   </div></details>
 
 <details><summary>"Is this a scam?"</summary><div class="det">
@@ -1124,7 +1128,7 @@ p.agent{color:var(--muted)}
 </section>
 
 </main>
-<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.0 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
+<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.1 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
 
 <script>
 (function(){
@@ -1237,8 +1241,11 @@ p.agent{color:var(--muted)}
     hownum:{t:"How did you get my number?", say:"From the request you sent in for life insurance for veterans. It shows here you're in [State], with a date of birth of [DOB], is that correct?",
       cue:"Answer it, re-verify the file, and go straight back to the packet question like they never asked.",
       r:[["Yes, that's right","packetq"],["No, that's wrong","vfix"],["I don't remember filling anything out","noremember"],["Is this a scam?","scam"]]},
-    what:{t:"What review? / What's this about?", say:"A while back you sent in a request for life insurance for veterans, and your name came across my desk here for review. I'm just here to work for our veterans, and I can guarantee you that I will be the last person that you have to speak with about this here today. Did you already receive that policy packet in the mail for your coverage?",
-      cue:"Answer it in one breath with his own lines, then straight to the packet question like they never asked.",
+    what:{t:"What review? / What's this about?", say:"Yeah, of course. This is [Agent], and I was just calling because your name came across my desk here for review. Have you been getting a lot of calls from people just trying to sell you life insurance recently?",
+      cue:"Nick's rule: say the intro again, the same way, and keep going with the script. Don't explain.",
+      r:[["Yes / all the time / nonstop","calls"],["No / not really","callsno"],["Asks again: what review?","what2"]].concat(FORK).concat(PUSH)},
+    what2:{t:"Asks a second time", say:"A while back you sent in a request for life insurance for veterans, and your name came across my desk here for review. I'm just here to work for our veterans, and I can guarantee you that I will be the last person that you have to speak with about this here today. Did you already receive that policy packet in the mail for your coverage?",
+      cue:"Only on the second ask. One breath, then straight to the packet question like they never asked.",
       r:PACKET},
     calls:{t:"Yes, I get these calls nonstop", say:"Oh my gosh, [First Name]. Yeah, we've been seeing this happen quite recently with our veterans. I mean, you are an honorably discharged veteran, correct?",
       cue:"Word for word from the video. Take their side about the calls, then confirm they're a veteran. Don't knock the other callers by name and don't offer to take them off the list; if they ask, do it. The line that lands at the end of the call: \"Stop filling out the veteran forms online. Every one gives another agent consent to call you.\"",
