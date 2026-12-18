@@ -420,7 +420,7 @@ p.agent{color:var(--muted)}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.2</div>
+  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.3</div>
   <h1>Veteran Aged-Lead Intro Script.</h1>
   <p class="lede">For aged veteran leads (a year or older). Most of these veterans already have coverage, so the main play is a policy review, not a cold pitch. Fill in your name, agency, license number and carrier count before you dial.</p>
   <div class="legend-read"><span><i></i>Black serif in a card: say it word for word.</span><span><i class="g"></i>Gray text: for you. Don't read it to the client.</span></div>
@@ -550,9 +550,9 @@ p.agent{color:var(--muted)}
     </div>
     <div class="branch box">
       <div class="step">When they confirm they're a veteran:</div>
-      <p class="say">"Well, yeah, firstly, <strong>I do want to say thank you for your service, <em>[First Name]</em>.</strong> I deeply appreciate your sacrifice. You see, <em>[my father and his father were in the Army]</em>. So <strong>I'm just here to work for our veterans.</strong> And I can guarantee you that <strong>I will be the last person that you have to speak with about this here today.</strong>"</p>
+      <p class="say">"Well, yeah, firstly, <strong>I do want to say thank you for your service, <em>[First Name]</em>.</strong> I deeply appreciate your sacrifice. You see, <em>[my father was in the Army and his father was in the Navy]</em>. So <strong>I'm just here to work for our veterans.</strong> And I can guarantee you that <strong>I will be the last person that you have to speak with about this here today.</strong>"</p>
       <p class="say">"And <strong>did you already receive that policy packet in the mail for your coverage, <em>[First Name]</em>?</strong>"</p>
-      <div class="cue"><span class="tag t-imp">Important</span><p>The family line in brackets is Nick's, and it's true for him. Say your own, and only if it's true: a parent, a grandparent, a brother or sister, a spouse, or your own service. No connection? Skip that one sentence. A vet will ask which ship or which unit, and a made-up answer ends the call.</p></div>
+      <div class="cue"><span class="tag t-imp">Important</span><p>The family line in brackets is Nick's. Say your own, and only if it's true: a parent, a grandparent, a brother or sister, a spouse, or your own service. No connection? Skip that one sentence. A vet will ask which ship or which unit, and a made-up answer ends the call.</p></div>
     </div>
     <div class="pair">
       <div class="branch box c-purple">
@@ -1142,7 +1142,7 @@ p.agent{color:var(--muted)}
 </section>
 
 </main>
-<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.2 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
+<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.3 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
 
 <script>
 (function(){
@@ -1166,7 +1166,7 @@ p.agent{color:var(--muted)}
       r:[["Yes / all the time / nonstop","calls"],["No / not really","callsno"],["What review? / What's this about?","what"]].concat(OBJ).concat([["Take me off your list","dnc"]])},
     callsno:{t:"No / not really", say:"Okay, good, I'm glad to hear that. We've been seeing it happen quite recently with our veterans. I mean, you are an honorably discharged veteran, correct?", cue:"Not in the video; he only shows the yes. Same line without the \"oh my gosh.\"",
       r:VETQ},
-    thanks:{t:"Yes, I'm a veteran", say:"Well, yeah, firstly, I do want to say thank you for your service, [First Name]. I deeply appreciate your sacrifice. You see, [my father and his father were in the Army]. So I'm just here to work for our veterans. And I can guarantee you that I will be the last person that you have to speak with about this here today. {P} And did you already receive that policy packet in the mail for your coverage, [First Name]?", cue:"The family line in brackets is Nick's, and it's true for him. Say your own, and only if it's true: a parent, a grandparent, a brother or sister, a spouse, or your own service. No connection? Skip that one sentence. A vet will ask which ship or which unit, and a made-up answer ends the call. The packet question assumes they got covered, and most aged leads did.",
+    thanks:{t:"Yes, I'm a veteran", say:"Well, yeah, firstly, I do want to say thank you for your service, [First Name]. I deeply appreciate your sacrifice. You see, [my father was in the Army and his father was in the Navy]. So I'm just here to work for our veterans. And I can guarantee you that I will be the last person that you have to speak with about this here today. {P} And did you already receive that policy packet in the mail for your coverage, [First Name]?", cue:"The family line in brackets is Nick's. Say your own, and only if it's true: a parent, a grandparent, a brother or sister, a spouse, or your own service. No connection? Skip that one sentence. A vet will ask which ship or which unit, and a made-up answer ends the call. The packet question assumes they got covered, and most aged leads did.",
       r:PACKET},
     notvet:{t:"No", say:"Okay, no problem at all, [First Name], that doesn't change a thing on my end. I'm just here to make sure you're taken care of, and I can guarantee you that I will be the last person that you have to speak with about this here today. {P} And did you already receive that policy packet in the mail for your coverage?", cue:"Not in the video. Don't ask why, and never ask about the discharge. This coverage is private, so it doesn't depend on being a veteran or on what kind of discharge he got. Skip the thank-you for service and the family line. If he says the discharge was dishonorable, leave the VA answers out later; VA benefits like the burial allowance aren't paid after a dishonorable discharge.",
       r:PACKET},
