@@ -426,7 +426,7 @@ p.agent{color:var(--muted)}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.6</div>
+  <div class="eyebrow">Nexus Life Group · Veteran Life Insurance · Aged Leads · v4.7</div>
   <h1>Veteran Aged-Lead Intro Script.</h1>
   <p class="lede">For aged veteran leads (a year or older). Most of these veterans already have coverage, so the main play is a policy review, not a cold pitch. Fill in your name, agency, license number and carrier count before you dial.</p>
   <div class="legend-read"><span><i></i>Black serif in a card: say it word for word.</span><span><i class="g"></i>Gray text: for you. Don't read it to the client.</span></div>
@@ -587,8 +587,8 @@ p.agent{color:var(--muted)}
     </div>
     <div class="branch box c-blue">
       <div class="step">If they say "I already have coverage" / "I got that handled" (before you've asked about the packet):</div>
-      <p class="say">"<strong>Really? Huh. Maybe our wires got crossed, your file's still open on our end.</strong> Let me triple check here. <strong>Do you remember which company you got set up with?</strong> I can pull it up, because I work with all the carriers."</p>
-      <div class="cue"><span class="tag t-note">Note</span><p>The P3 Power answer, word for word. Never ask if they want more coverage; that's a yes-or-no and they'll say no every time. This is the one place you ask the company up front. Whatever they tell you, go on to the policy check; if they bristle, it's "None of your business."</p></div>
+      <p class="say">"<strong>Really? Huh. Maybe our wires got crossed, your file's still open on our end.</strong> Let me triple check here. For some reason, you should have already had your policy sent to you in the mail. <strong>Did you get that yet?</strong>"</p>
+      <div class="cue"><span class="tag t-note">Note</span><p>The P3 Power wires-crossed answer with Nick's ending. One question, and it's the policy packet. Never ask if they want more coverage; that's a yes-or-no and they'll say no every time. Don't ask who it's with here. Yes or no, they've told you they have coverage, so the policy check is next.</p></div>
     </div>
     <div class="branch box c-blue">
       <div class="step">If they say "What review?" / "What's this about?":</div>
@@ -997,8 +997,8 @@ p.agent{color:var(--muted)}
   </div></details>
 
   <details><summary>"I already have coverage." / "I got that handled." / "It's fine, I'm good."</summary><div class="det">
-    <p class="say">"<strong>Really? Huh. Maybe our wires got crossed, your file's still open on our end.</strong> Let me triple check here. <strong>Do you remember which company you got set up with?</strong> I can pull it up, because I work with all the carriers."</p>
-    <div class="cue"><span class="tag t-note">Note</span><p>The P3 Power answer, word for word. Never ask if they want more coverage; that's a yes-or-no and they'll say no every time. This is the one place you ask the company up front. Whatever they tell you, go on to the policy check; if they bristle, it's "None of your business." The policy check is next: which coverage option they went with, then what they're charging.</p></div>
+    <p class="say">"<strong>Really? Huh. Maybe our wires got crossed, your file's still open on our end.</strong> Let me triple check here. For some reason, you should have already had your policy sent to you in the mail. <strong>Did you get that yet?</strong>"</p>
+    <div class="cue"><span class="tag t-note">Note</span><p>The P3 Power wires-crossed answer with Nick's ending. One question, and it's the policy packet. Never ask if they want more coverage; that's a yes-or-no and they'll say no every time. Don't ask who it's with here. Yes or no, they've told you they have coverage, so the policy check is next. If they never got the packet: "Okay, that's exactly the kind of thing I'm reviewing," then the policy check.</p></div>
     <div class="branch box c-blue">
       <div class="step">If it comes out later, after "not interested" or a second no:</div>
       <p class="say">"Good, then <strong>I'm not here to sell you a second policy.</strong> I'm here to make sure the one you have <strong>actually pays out the way you think.</strong> When's the last time someone went over it with you?"</p>
@@ -1155,7 +1155,7 @@ p.agent{color:var(--muted)}
 </section>
 
 </main>
-<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.6 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
+<footer><div class="wrap">Nexus Life Group · Veteran Aged-Lead Intro Script · v4.7 · 2026 · Internal use only · Not affiliated with the U.S. Department of Veterans Affairs</div></footer>
 
 <script>
 (function(){
@@ -1212,8 +1212,9 @@ p.agent{color:var(--muted)}
       r:[["Calms down / answers","hascov"],["I don't have any life insurance","nothing"],["Second \"stop calling me\"","dnc"],["Hangs up","hungup"]]},
     hungup:{t:"Hangs up", say:"", cue:"Mark the file \"hung up at opener.\" Redial once later today, leave the voicemail if they don't pick up. Most hang-ups are reflex, not a decision.", end:"hungup"},
 
-    wires:{t:"I already have coverage", say:"Really? Huh. Maybe our wires got crossed, your file's still open on our end. Let me triple check here. Do you remember which company you got set up with? I can pull it up, because I work with all the carriers.", cue:"The P3 Power answer, word for word. Never ask if they want more coverage; that's a yes-or-no and they'll say no every time. This is the one place you ask the company up front. Whatever they tell you, go on to the policy check; if they bristle, it's \"None of your business.\"",
-      r:[["Names the company / doesn't remember","hascov"],["None of your business","nyb"],["My agent takes care of me","agent"],["It's fine, I'm good","fine"]]},
+    wires:{t:"I already have coverage", say:"Really? Huh. Maybe our wires got crossed, your file's still open on our end. Let me triple check here. For some reason, you should have already had your policy sent to you in the mail. Did you get that yet?", cue:"The P3 Power wires-crossed answer with Nick's ending. One question, and it's the policy packet. Never ask if they want more coverage; that's a yes-or-no and they'll say no every time. Don't ask who it's with here. Yes or no, they've told you they have coverage, so the policy check is next.",
+      r:[["Yes, I got it","hascov"],["No, I never got it","wiresno"],["None of your business","nyb"],["My agent takes care of me","agent"],["It's fine, I'm good","fine"]]},
+    wiresno:{t:"No, I never got it", say:"Okay, that's exactly the kind of thing I'm reviewing.", cue:"They have coverage but no packet. Write that down; it's a real thing to fix. Then the policy check, starting at \"which coverage option did you end up going with?\" Skip \"I'm glad that you got that.\"", end:"tracka"},
     hascov:{t:"They have coverage", say:"", cue:"They got the packet, or they told you they have coverage. That's Track A. Tap below and the policy check is the next line.", end:"tracka"},
     nothing:{t:"They have nothing / nobody called back", say:"Got it.", cue:"Into Track B. The manager line is the first thing you say there, and it answers \"nobody ever called me back\" too. Then re-find the why.", end:"trackb"},
 
