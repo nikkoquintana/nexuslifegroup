@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save Nicholas Quintana's contact</title>
+<meta name="description" content="Save Nicholas Quintana's contact: life insurance agent, 805-883-6244.">
+<meta name="robots" content="noindex">
+<style>
+:root{--night:#0b1233;--night2:#172a57;--gold:#edcc80;--snow:#f5f7ff;--muted:#b9c3e6;--pine:#0f383d}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--snow);background:linear-gradient(180deg,var(--night),var(--night2));min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px 18px 120px;position:relative;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.6px),radial-gradient(circle,#fff 1px,transparent 1.4px),radial-gradient(circle,var(--gold) 1.4px,transparent 1.8px);background-size:140px 120px,90px 150px,220px 190px;background-position:20px 30px,60px 80px,110px 40px;opacity:.45}
+.hill{position:fixed;left:-5%;right:-5%;bottom:-70px;height:170px;background:#eef2ff;border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
+.hill.back{bottom:-40px;height:170px;background:#cbd7f0;left:-30%;right:20%}
+</style>
+<div class="sky" aria-hidden="true"></div>
+<div class="hill back" aria-hidden="true"></div>
+<div class="hill" aria-hidden="true"></div>
+
+<style>
+.card{position:relative;width:100%;max-width:400px;text-align:center}
+.kicker{font-style:italic;color:var(--gold);font-size:17px;margin:0 0 14px}
+h1{font-size:38px;line-height:1.1;font-weight:400;font-style:italic;margin:0}
+.role{letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--gold);margin:14px 0 0}
+.rule{width:120px;height:1px;background:var(--gold);margin:22px auto;opacity:.8}
+.lines{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.7;color:var(--snow);margin:0}
+.lines span{display:block;overflow-wrap:anywhere}
+</style>
+<main class="card">
+  <p class="kicker">Your favorite life insurance agent</p>
+  <h1>Nicholas Quintana</h1>
+  <p class="role">Life Insurance Agent</p>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="lines">
+    <span>805-883-6244</span>
+    <span>nicholas@nexuslifemanagement.com</span>
+  </p>
+
+<style>
+.actions{margin-top:26px;display:grid;gap:12px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.btn{display:block;padding:16px 18px;border-radius:14px;font-size:18px;font-weight:600;text-decoration:none;border:1.5px solid var(--gold);color:var(--gold);background:rgba(11,18,51,.55);cursor:pointer;font-family:inherit;width:100%}
+.btn.primary{background:var(--gold);color:var(--night);font-size:19px}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.row .btn{padding:13px 6px;font-size:16px}
+.note{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;color:var(--muted);margin:18px 0 0;line-height:1.5}
+#status{min-height:1.4em;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;color:var(--gold);margin:10px 0 0}
+</style>
+  <div class="actions">
+    <a class="btn primary" id="save" href="nicholas-quintana.vcf" download="Nicholas Quintana.vcf">Save my contact</a>
+    <div class="row">
+      <a class="btn" href="sms:+18058836244">Text</a>
+      <a class="btn" href="tel:+18058836244">Call</a>
+      <a class="btn" href="mailto:nicholas@nexuslifemanagement.com">Email</a>
+    </div>
+  </div>
+  <p id="status" role="status"></p>
+  <p class="note">Know someone who keeps saying they need to get coverage? Pass this along. I'll treat them like family.</p>
+</main>
+
+<script>
+document.getElementById("save").addEventListener("click", function () {
+  document.getElementById("status").textContent = "If your phone asks, choose Add to Contacts.";
+});
+</script>
+</body>
+</html>
