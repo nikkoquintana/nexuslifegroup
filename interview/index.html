@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VIPA interview script</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{--bg:#0B0B0B;--card:#161616;--say:#121212;--ink:#fff;--mute:#B8B2A6;--line:#2C2C2C;--gold:#D4AF37;--gsoft:#2A2410;--org:#FF8C1A;--osoft:#2B1806;--oink:#FFD2A6;--grn:#3DF26B;--blue:#5B8DEF;--red:#E04B4B;
+--d:"Archivo","Arial Narrow",Arial,sans-serif;--b:"IBM Plex Sans",system-ui,sans-serif;--s:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.6 var(--b);overflow-x:clip}
+.wrap{max-width:840px;margin:0 auto;padding-inline:16px}
+p,ul,ol{margin:0}[hidden]{display:none!important}
+header{padding-block:32px 22px}
+header small{color:var(--gold);font-weight:600;font-size:14px}
+h1{font:900 clamp(34px,7vw,54px)/1.02 var(--d);letter-spacing:-.02em;margin:8px 0 12px;text-wrap:balance}
+.flow{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--mute);font-size:14.5px;list-style:none;padding:0}
+.flow li+li::before{content:"→";margin-right:10px;color:var(--gold)}
+.flow .on{color:var(--ink);font-weight:700}
+.pick{margin-top:22px}
+.pick h2{font:800 18px/1.3 var(--d);margin:0 0 10px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tabs button{min-height:64px;padding:12px 14px;text-align:left;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:800 17px/1.2 var(--d);cursor:pointer}
+.tabs button span{display:block;font:500 13.5px/1.35 var(--b);color:var(--mute);margin-top:5px}
+.tabs [aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#0B0B0B}
+.tabs [aria-selected=true] span{color:#2b2206}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-block:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px;scrollbar-width:none}
+nav a{flex:none;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:7px}
+nav a.on{background:var(--gold);color:#0B0B0B}
+main{padding-block:28px 64px}
+.path{display:grid;gap:44px}
+section{display:grid;gap:12px;border-top:4px solid var(--gold);padding-top:16px}
+section>h2{font:800 clamp(24px,4.4vw,32px)/1.1 var(--d);margin:0 0 4px}
+h3{font:700 18px/1.3 var(--d);margin:8px 0 0}
+.say,.ask,.ref,.note{position:relative;border-radius:10px;overflow:hidden;padding:14px 16px 14px 82px;font:400 20px/1.5 var(--s);border:1px solid var(--c);background:var(--t)}
+.say::before,.ask::before,.ref::before,.note::before{position:absolute;inset:0 auto 0 0;width:66px;background:var(--c);color:#0B0B0B;font:800 15px/1 var(--d);display:grid;place-items:center}
+.say{--c:#3DF26B;--t:#0F2416}.say::before{content:"Say"}
+.ask{--c:#6BA0FF;--t:#13213D}.ask::before{content:"Ask"}
+.ref{--c:#C4A6FF;--t:#221A38;font:500 16.5px/1.6 var(--b)}.ref::before{content:"Facts"}
+.note{--c:#FF8C1A;--t:#2B1806;font:500 16px/1.5 var(--b)}.note::before{content:"Note"}
+.say b,.ask b,.ref b{font:700 16px/1.4 var(--d);color:var(--c);display:block}
+.note b{color:var(--c)}
+.ref ul{padding-left:20px;display:grid;gap:4px}
+.dir{font:600 15px/1.5 var(--b);color:#FFB060}
+.key{display:flex;flex-wrap:wrap;gap:12px 18px;font-size:14px;color:var(--mute);margin-top:16px}
+.key i{font:800 13px/1 var(--d);font-style:normal;color:#0B0B0B;background:var(--c);border-radius:5px;padding:5px 8px;margin-right:7px}
+.ends{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px}
+.end{border-radius:10px;padding:16px;font:700 17px/1.35 var(--d);background:var(--grn);color:#0B0B0B;display:grid;gap:8px;align-content:start}
+.end.no{background:#C93636;color:#fff}
+.flow a{color:var(--gold)}.end a{color:inherit;font-weight:700}.end ol{padding-left:20px;display:grid;gap:8px;font:500 16px/1.5 var(--b)}
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}.go a{background:var(--gold);color:#0B0B0B;text-decoration:none;border-radius:10px;padding:14px 16px;font:800 17px/1.25 var(--d)}.go span{display:block;font:500 14px/1.4 var(--b);margin-top:4px}.go span::after{content:" →"}
+.end q{display:block;margin-top:8px;padding:10px 12px;border-radius:8px;background:#0F2416;color:#fff;font:400 18px/1.5 var(--s)}
+.end p{font:500 15px/1.5 var(--b)}
+details{border:1px solid var(--line);border-radius:10px;background:var(--card)}
+summary{cursor:pointer;padding:14px 16px;font:700 16px/1.3 var(--d);min-height:48px}
+details>div{padding:0 14px 14px;display:grid;gap:10px}
+@media(max-width:480px){.tabs button{font-size:15.5px}.say,.ask{font-size:18.5px}.say,.ask,.ref,.note{padding:12px 12px 12px 66px}.say::before,.ask::before,.ref::before,.note::before{width:54px;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<header><div class="wrap">
+<small>Harold's process</small>
+<h1>VIPA interview script</h1>
+<ol class="flow"><li>Both videos watched</li><li class="on">Interview</li><li>Orientation on the meet the team Zoom</li><li><a href="https://bit.ly/welcomeilluminate" target="_blank" rel="noopener">Welcome Form</a></li></ol>
+<div class="pick"><h2 id="q">Where do they work now?</h2>
+<div class="tabs" role="tablist" aria-labelledby="q">
+<button id="t-new" role="tab" aria-controls="new" aria-selected="true">Brand new or captive<span>Stick to the script</span></button>
+<button id="t-brk" role="tab" aria-controls="brk" aria-selected="false">Another brokerage<span>Find out why they're leaving</span></button>
+</div></div>
+<div class="key"><span><i style="--c:#6BA0FF">Ask</i>Question, wait for the answer</span><span><i style="--c:#3DF26B">Say</i>Tell them this</span><span><i style="--c:#C4A6FF">Facts</i>Details to go over</span><span><i style="--c:#FF8C1A">Note</i>For you, don't read out</span></div>
+</div></header>
+<nav aria-label="Script steps"><div class="wrap" id="rail"></div></nav>
+<main class="wrap">
+
+<div class="path" id="new" role="tabpanel" aria-labelledby="t-new">
+<section id="n-intro" data-n="Intro"><h2>Intro</h2>
+<p class="ask">How are you doing?</p>
+<p class="ask">How did you find us?</p>
+<p class="ask">Did you watch the video that was in the schedule description? Great!</p>
+<p class="ask"><b>If they didn't watch</b>Are you currently licensed, and how long have you been in the business?</p>
+<p class="note"><b>Licensed, with a few months or more in the business:</b> don't press on the videos. Keep going, and just ask what aspects of the opportunity appeal to them the most.</p>
+<p class="note"><b>Everyone else:</b> both videos are required. If they didn't watch, we don't pursue them.</p>
+<p class="say"><b>If you have to stop</b>Both videos are required before we do this call, so we'll have to stop here. If you're still interested, watch both and reach back out to us.</p>
+<p class="ask">What stood out to you in the videos, and what aspects of the opportunity appeal to you the most?</p>
+</section>
+<section id="n-where" data-n="License and company"><h2>License and company</h2>
+<p class="ask">Are you currently licensed, or not yet?</p>
+<p class="ask"><b>If they're licensed</b> Are you at a captive company, where you can only sell their products, or are you coming from a brokerage?</p>
+<div class="go"><a href="#n-opp">Not licensed, or captive<span>Go to The opportunity</span></a><a href="#b-why">Coming from a brokerage<span>Go to Why they're leaving</span></a></div>
+</section>
+<section id="n-opp" data-n="Opportunity"><h2>The opportunity</h2>
+<p class="say"><b>Independent Brokerage</b> Nationwide with over 30 different insurance carriers, so what that means is that we can get almost everyone covered. Cancer, heart attacks, stroke, HBP, diabetes…</p>
+<p class="say">As for the clients, we work with numerous vendors that generate clients who want to speak with an agent about life insurance. There’s no cold calling, random door knocking or having to bug your friends and family.</p>
+<p class="say">Appointments are conducted via Phone, you can also do Zoom or In-Person</p>
+<p class="ask"><b>Working with clients One on One</b> Is that something you would feel comfortable doing?</p>
+</section>
+<section id="n-job" data-n="Their job"><h2>Their job</h2>
+<p class="ask">Why are you looking to leave your CURRENT job?</p>
+<p class="ask">What do you LIKE about your job? That’s great! <span class="dir">(Talk about how it applies to us)</span></p>
+<p class="ask">What do you DISLIKE about your job?</p>
+<p class="ask">What are you looking for now?</p>
+<p class="ask">Full time? Part time? Evening? Weekends?</p>
+<p class="say">Just so you know, we're only hiring full time. This is commission, and there's no such thing as working part time and making good money in commission. The whole premise of getting into the insurance industry is the opportunity to make a lot of money, and I promise you, no one's making a lot of money part time. I've been in this for a long time, and I can tell you that firsthand.</p>
+</section>
+<section id="n-lic" data-n="Licensing"><h2>Licensing</h2>
+<h3>If they're not licensed</h3>
+<p class="ref">Online Course, Exam and Background Check. Fingerprints if needed.</p>
+<p class="ask">Is there anything on your background that could keep you from getting licensed?</p>
+<h3>If they're already licensed</h3>
+<p class="note">Skip the licensing part and ask these instead.</p>
+<p class="ask">Do you currently owe debt to any of the carriers?</p>
+<p class="ask">Do you have any roll-up debt?</p>
+<p class="ask">Are you currently Vectored?</p>
+<p class="note"><b>Carrier debt:</b> if they're on a payment plan, keep going. If they're not, pause here until they are.</p>
+<p class="note"><b>Vectored:</b> find out why. Most of the time it's because of debt, and then we can't proceed.</p>
+<p class="say"><b>If you have to pause</b>We can't move forward right now because of the debt. Once that's taken care of, reach back out to us and we'll pick this back up.</p>
+</section>
+<section id="n-recap" data-n="Video recap"><h2>Video Recap</h2>
+<div class="ref"><b>COMP - Starting at 80%</b>Example: $100 x 12 months = 1,200 X 80% COMP = $960 x 75% ADV = $720<br>Month 10 - $80, Month 11 - $80, Month 12 - $80</div>
+<p class="say">You'd be starting at an 80% commission. So on a $100 a month policy, you get paid $960. The insurance carrier actually advances you 9 months of the insurance premium, so you get $720 up front. As long as your clients are making their payments and you have good retention, you'll get paid the rest on months 10, 11 and 12.</p>
+<div class="ref"><b>Residual</b>Every Carrier is different. Between 1 - 8%, some carriers up to 10% and Aetna up to 14%<br>After the first year</div>
+<div class="ref"><b>Leads - Buy Per Lead System</b><ul><li>Leads Marketplace</li><li>Direct to Marketing Companies</li><li>Lead Generation</li></ul></div>
+<p class="note"><b>Lead Assist:</b> to get it, they need to be actively buying leads. The minimum is $300 a week.</p>
+<div class="ref"><b>Training - Daily</b><ul><li>Monday - Team Meeting for Numbers</li><li>Tuesday - Back to Basics</li><li>Wednesday - Business Advancement</li><li>Thursday - Advanced Training</li><li>Friday - Situational Training</li></ul>Additional Team Training held Daily<br>Team Zoom Open Daily - Over 120 Agents</div>
+</section>
+<section id="n-fit" data-n="Final questions"><h2>Final questions</h2>
+<p class="ask">Would you be comfortable working as an agent?</p>
+<p class="ask"><b>If they're not licensed</b>Questions on the licensing process?</p>
+<p class="ask">Comfortable being commission based?</p>
+<p class="ask">Investing into your leads?</p>
+<p class="ask">Issues with schedule and attending trainings?</p>
+</section>
+<section id="n-close" data-n="Close"><h2>Close</h2>
+<h3>If they're a good hire</h3>
+<p class="say">I think you'd be a great fit for the team, but I want you to see if this is good for you, too. I'd like to invite you to our meet the team call, where we go over the orientation.</p>
+<p class="ask">Does later today or tomorrow work better for you?</p>
+<p class="note">Lock in the Zoom time before you hang up.</p>
+<div class="ends"><div class="end">IF HIRED - SCHEDULE THE ORIENTATION FIRST<ol><li>Schedule the orientation on the meet the team Zoom, and tell them what to expect:<q>On the Zoom, you'll meet a few of our agents and people on the team. Then we'll show you our process and where we work every day, like Discord and Zoom, and go over the orientation.</q></li><li>Go over the <a href="https://drive.google.com/file/d/1OPwudPlTByyu6HY3o8xtRVkeLg2uWhxq/view" target="_blank" rel="noopener">New Agent Orientation document</a>.</li><li>After that, if they want to do it, our staff will send the <a href="https://bit.ly/welcomeilluminate" target="_blank" rel="noopener">Welcome Form</a>.</li></ol><p>Don't send the Welcome Form right after this call. Nicholas makes the final hire decision. If Nicholas isn't available, Jacob and Ayaan do.</p></div>
+<div class="end no">IF NOT HIRED - LET THEM KNOW WE WILL GET BACK TO THEM IF WE DECIDE TO CONTINUE</div></div>
+</section>
+</div>
+
+<div class="path" id="brk" role="tabpanel" aria-labelledby="t-brk" hidden>
+<section id="b-intro" data-n="Intro"><h2>Intro</h2>
+<p class="note">They already know the business. Ask more, explain less. Skip how life insurance works, the carriers, licensing and the comp example unless they ask.</p>
+<p class="ask">How are you doing?</p>
+<p class="ask">How did you find us?</p>
+<p class="ask">Did you watch the video that was in the schedule description? Great!</p>
+<p class="ask"><b>If they didn't watch</b>Are you currently licensed, and how long have you been in the business?</p>
+<p class="note"><b>Licensed, with a few months or more in the business:</b> don't press on the videos. Keep going, and just ask what aspects of the opportunity appeal to them the most.</p>
+<p class="note"><b>Everyone else:</b> both videos are required. If they didn't watch, we don't pursue them.</p>
+<p class="say"><b>If you have to stop</b>Both videos are required before we do this call, so we'll have to stop here. If you're still interested, watch both and reach back out to us.</p>
+<p class="ask">What stood out to you in the videos, and what aspects of the opportunity appeal to you the most?</p>
+</section>
+<section id="b-where" data-n="License and company"><h2>License and company</h2>
+<p class="ask">Are you currently licensed, or not yet?</p>
+<p class="ask"><b>If they're licensed</b> Are you at a captive company, where you can only sell their products, or are you coming from a brokerage?</p>
+<div class="go"><a href="#n-opp">Not licensed, or captive<span>Go to The opportunity</span></a><a href="#b-why">Coming from a brokerage<span>Go to Why they're leaving</span></a></div>
+</section>
+<section id="b-why" data-n="Why they're leaving"><h2>Why they're leaving</h2>
+<p class="ask">Which brokerage are you with now, and how long have you been there?</p>
+<p class="ask">Just so you know, we're only hiring full time. Is that what you're looking for?</p>
+<p class="ask">Would any other agents be coming with you?</p>
+<p class="note"><b>If they already have a team:</b> you may need to reschedule the meeting.</p>
+<p class="ask">Why are you looking for another opportunity?</p>
+<p class="ask">What do you like about where you are?</p>
+<p class="ask">What do you dislike about it?</p>
+<p class="ask">What would have to be different here for the move to be worth it?</p>
+<p class="note">Let them talk. What they dislike is what you answer later.</p>
+<h3>Contracts and debt</h3>
+<p class="ask">Which carriers are you contracted with?</p>
+<p class="ask">Do you currently owe debt to any of the carriers?</p>
+<p class="ask">Do you have any roll-up debt?</p>
+<p class="ask">Are you currently Vectored?</p>
+<p class="note"><b>Carrier debt:</b> if they're on a payment plan, keep going. If they're not, pause here until they are.</p>
+<p class="note"><b>Vectored:</b> find out why. Most of the time it's because of debt, and then we can't proceed.</p>
+<p class="say"><b>If you have to pause</b>We can't move forward right now because of the debt. Once that's taken care of, reach back out to us and we'll pick this back up.</p>
+</section>
+<section id="b-biz" data-n="Their business"><h2>Their business now</h2>
+<p class="ask">How much are you submitting a month, and how much of that gets issued?</p>
+<p class="ask">Where do your leads come from, and what do you spend on them a week?</p>
+<p class="ask">When were you contracted, and would you need a release to move?</p>
+<p class="note"><b>Release:</b> coming from another brokerage, they'll probably need one.</p>
+</section>
+<section id="b-ans" data-n="Answer them"><h2>Answer what they told you</h2>
+<p class="note">Cover only what fixes the thing they dislike now.</p>
+<details><summary>Comp</summary><div><p class="say">Every agent starts at an 80% contract, regardless of experience. From there, your comp is based on performance, so as your production grows, your contract level goes up with it.</p>
+<p class="say"><b>If they're bringing a team</b>If you plan to bring agents with you, we can discuss a structure based on the size of your team. You'd be responsible for leading them and guiding them through the process. We'd want you to learn our system first, then bring your team on once you're comfortable with it. That keeps the transition organized for everyone.</p>
+<p class="ref">Residual - Every Carrier is different. Between 1 - 8%, some carriers up to 10% and Aetna up to 14%, after the first year</p></div></details>
+<details><summary>Leads and Lead Assist</summary><div><div class="ref"><b>Leads - Buy Per Lead System</b><ul><li>Leads Marketplace</li><li>Direct to Marketing Companies</li><li>Lead Generation</li></ul></div>
+<p class="note"><b>Lead Assist:</b> to get it, they need to be actively buying leads, $300 a week minimum. They can't write with carriers outside the VIPA hierarchy.</p></div></details>
+<details><summary>Training</summary><div><div class="ref"><ul><li>Monday - Team Meeting for Numbers</li><li>Tuesday - Back to Basics</li><li>Wednesday - Business Advancement</li><li>Thursday - Advanced Training</li><li>Friday - Situational Training</li></ul>Additional Team Training held Daily<br>Team Zoom Open Daily - Over 120 Agents</div></div></details>
+</section>
+<section id="b-close" data-n="Close"><h2>Close</h2>
+<p class="ask">Are you comfortable investing into your leads?</p>
+<p class="ask">Any issues with the schedule or attending trainings?</p>
+<h3>If they're a good hire</h3>
+<p class="say">I think you'd be a great fit for the team, but I want you to see if this is good for you, too. I'd like to invite you to our meet the team call, where we go over the orientation.</p>
+<p class="ask">Does later today or tomorrow work better for you?</p>
+<p class="note">Lock in the Zoom time before you hang up.</p>
+<div class="ends"><div class="end">IF HIRED - SCHEDULE THE ORIENTATION FIRST<ol><li>Schedule the orientation on the meet the team Zoom, and tell them what to expect:<q>On the Zoom, you'll meet a few of our agents and people on the team. Then we'll show you our process and where we work every day, like Discord and Zoom, and go over the orientation.</q></li><li>Go over the <a href="https://drive.google.com/file/d/1OPwudPlTByyu6HY3o8xtRVkeLg2uWhxq/view" target="_blank" rel="noopener">New Agent Orientation document</a>.</li><li>After that, if they want to do it, our staff will send the <a href="https://bit.ly/welcomeilluminate" target="_blank" rel="noopener">Welcome Form</a>.</li></ol><p>Don't send the Welcome Form right after this call. Nicholas makes the final hire decision. If Nicholas isn't available, Jacob and Ayaan do.</p></div>
+<div class="end no">IF NOT HIRED - LET THEM KNOW WE WILL GET BACK TO THEM IF WE DECIDE TO CONTINUE</div></div>
+</section>
+</div>
+</main>
+<script>{
+const $=i=>document.getElementById(i),rail=$('rail'),paths=['new','brk'];
+const mark=()=>{const s=[...document.querySelectorAll('.path:not([hidden]) section')];let c=s[0];
+ for(const x of s)if(x.getBoundingClientRect().top<140)c=x;
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c=s[s.length-1];
+ for(const a of rail.children){const on=a.hash==='#'+c.id;if(on&&!a.classList.contains('on'))rail.scrollTo({left:a.offsetLeft-rail.offsetLeft-60});a.classList.toggle('on',on)}};
+const show=p=>{for(const k of paths){$(k).hidden=k!==p;$('t-'+k).setAttribute('aria-selected',k===p);$('t-'+k).tabIndex=k===p?0:-1}
+ rail.innerHTML=[...$(p).querySelectorAll('section')].map(s=>`<a href="#${s.id}">${s.dataset.n}</a>`).join('');mark()};
+for(const k of paths){$('t-'+k).onclick=()=>show(k);
+ $('t-'+k).onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){const o=paths.find(x=>x!==k);show(o);$('t-'+o).focus()}}}
+const route=()=>{const h=location.hash.slice(1);if(h==='new'||h==='brk')show(h);else{const e=h&&$(h);if(e&&e.closest('.path')){if(e.closest('.path').hidden)show(e.closest('.path').id);e.scrollIntoView()}}};
+for(const a of document.querySelectorAll('.go a'))a.onclick=()=>show($(a.hash.slice(1)).closest('.path').id);
+show('new');route();addEventListener('hashchange',route);addEventListener('scroll',mark,{passive:true});
+}</script>
+</body></html>
